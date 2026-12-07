@@ -174,6 +174,46 @@
       transition: width 0.35s ease;
     }
 
+    .course-switcher {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .course-btn {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .course-btn small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .course-btn.active {
+      border-color: var(--green);
+      background: rgba(88, 204, 2, 0.1);
+      color: var(--text);
+    }
+
+    .course-btn.active small {
+      color: #c8f3a8;
+    }
+
     /* Tabs */
     .nav-tabs {
       display: flex;
@@ -711,6 +751,17 @@
   <main>
     <!-- Home View -->
     <div id="view-home">
+      <div class="course-switcher">
+        <button class="course-btn active" id="course-btn-augmented" onclick="switchCourse('augmented')">
+          Curso 1 · Augmented Coding Patterns
+          <small>92 entradas: 15 obstáculos, 13 antipatrones y 64 patrones</small>
+        </button>
+        <button class="course-btn" id="course-btn-owasp" onclick="switchCourse('owasp')">
+          Curso 2 · Seguridad GenAI y Agentes (OWASP)
+          <small>Teoría práctica basada en genai.owasp.org en 4 módulos breves</small>
+        </button>
+      </div>
+
       <div class="overall-bar-card">
         <div>
           <div class="overall-info">Progreso del Curso: <span id="overall-count">0/14</span> lecciones</div>
@@ -773,6 +824,240 @@
   </div>
 
   <script>
+    const OWASP_CURRICULUM = [
+  {
+    unit: 1,
+    title: "Módulo 1: Fundamentos y Riesgos Clave en LLMs (OWASP)",
+    subtitle: "Cómo pensar la seguridad sin memorizar tecnicismos: entradas, salidas y datos",
+    lessons: [
+      {
+        id: "owasp_m1_l1",
+        icon: "🛡️",
+        name: "Mapa Mental y Entradas (Prompt)",
+        desc: "Por qué un LLM no distingue instrucción de dato y cómo entra el riesgo por el prompt",
+        cheatTitle: "Mapa Mental y Entradas del Prompt",
+        cheatSummary: "En un LLM, las instrucciones del sistema y los datos externos viajan en el mismo flujo de texto: si no aíslas o validas entradas no confiables (como textos de usuarios, webs o documentos recuperados), una instrucción maliciosa puede alterar el comportamiento esperado.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Entradas y Prompt Injection",
+            prompt: "Tu asistente resume correos o documentos externos y de pronto ignora tus reglas y filtra información. ¿Cuál es la idea clave para entender este fallo?",
+            options: [
+              "Que el servidor necesita más memoria RAM para procesar textos largos.",
+              "Que el modelo mezcla instrucciones y contenido no confiable en el mismo contexto si no hay límites ni validación.",
+              "Que los modelos solo fallan cuando se usa inglés en lugar de español.",
+              "Que basta con pedirle al modelo que 'prometa no desobedecer' en el prompt."
+            ],
+            answer: 1,
+            explanation: "Un prompt malicioso oculto en datos externos puede secuestrar la tarea si el sistema confía ciegamente en todo lo que entra al contexto."
+          },
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Defensa en profundidad",
+            prompt: "¿Por qué pedirle al modelo 'por favor no hagas caso a instrucciones dentro del documento' no basta por sí solo?",
+            options: [
+              "Porque las instrucciones en texto son sugerencias probabilísticas, no un perímetro de seguridad duro.",
+              "Porque el modelo borra automáticamente la instrucción del sistema al leer un PDF.",
+              "Porque los filtros de lenguaje solo funcionan en código compilado.",
+              "Porque las reglas de sistema tienen menos prioridad que cualquier comentario."
+            ],
+            answer: 0,
+            explanation: "El prompt es una capa orientativa, no un control de acceso. La seguridad real exige permisos mínimos, validación externa y separación de privilegios."
+          }
+        ]
+      },
+      {
+        id: "owasp_m1_l2",
+        icon: "📤",
+        name: "Salidas Inseguras y Fuga de Datos",
+        desc: "Qué pasa cuando la respuesta del modelo va a otro sistema o expone información sensible",
+        cheatTitle: "Salidas Inseguras y Fuga de Datos",
+        cheatSummary: "Tratar la salida de una IA como segura por defecto abre la puerta a inyecciones downstream (SQL, comandos, HTML/scripts) o a revelar datos privados/internos. Toda salida debe validarse antes de ejecutarse o mostrarse, y los datos sensibles deben filtrarse antes de entrar al modelo.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Validación de Salidas",
+            prompt: "Un flujo toma una consulta generada por IA y la ejecuta directamente contra una base de datos o una shell. ¿Qué principio estás incumpliendo?",
+            options: [
+              "La regla de usar siempre la versión más reciente del modelo.",
+              "Tratar la salida del modelo como entrada no confiable que requiere validación, esquema o parametrización previa.",
+              "La regla de no usar variables de entorno en desarrollo.",
+              "La obligación de cachear todas las respuestas durante 24 horas."
+            ],
+            answer: 1,
+            explanation: "Si un sistema externo ejecuta o renderiza la salida de un LLM sin validarla ni acotarla, el modelo se convierte en un puente de ataque."
+          },
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Exposición de Datos Sensibles",
+            prompt: "¿Cuál es la forma más sencilla y eficaz de reducir fugas de datos sensibles (PII, secretos, datos internos) en flujos con IA?",
+            options: [
+              "Ocultar el mensaje de error en la interfaz de usuario.",
+              "Minimizar lo que se envía al contexto, anonimizar/filtrar datos sensibles antes y controlar qué fuentes puede consultar.",
+              "Aumentar la temperatura del modelo para que 'improvise' menos.",
+              "Desactivar los logs de auditoría."
+            ],
+            answer: 1,
+            explanation: "Lo que no entra al contexto o no está autorizado por permisos no puede filtrarse fácilmente en la respuesta."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    unit: 2,
+    title: "Módulo 2: Datos, RAG, Memoria y Cadena de Suministro",
+    subtitle: "Dónde se envenena o expone el conocimiento del sistema",
+    lessons: [
+      {
+        id: "owasp_m2_l1",
+        icon: "📚",
+        name: "RAG, Embeddings y Memoria",
+        desc: "Cómo proteger bases vectoriales, documentos recuperados y memoria persistente",
+        cheatTitle: "Seguridad en RAG, Vector Stores y Memoria",
+        cheatSummary: "En RAG y memoria persistente, el riesgo no está solo en el modelo: documentos envenenados, controles de acceso ausentes en el recuperador o recuerdos contaminados pueden colar información falsa o romper permisos de usuario.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Control de Acceso en RAG",
+            prompt: "Dos usuarios con distinto nivel de acceso preguntan al mismo asistente RAG sobre documentos internos. ¿Qué fallo típico suele ocurrir si no se diseña bien?",
+            options: [
+              "Que el índice vectorial devuelva fragmentos de documentos que el segundo usuario no tiene permiso para leer.",
+              "Que los embeddings se calculen más rápido en el segundo turno.",
+              "Que el modelo responda siempre con un resumen de una línea.",
+              "Que se reduzca el tamaño de letra de la interfaz."
+            ],
+            answer: 0,
+            explanation: "La recuperación debe respetar permisos y clasificación de datos (por usuario/rol/fuente) antes de que la información llegue a la respuesta."
+          },
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Envenenamiento de Fuentes",
+            prompt: "¿Qué significa 'envenenar' una fuente de conocimiento o memoria usada por un asistente?",
+            options: [
+              "Comprimir los archivos en formato ZIP antes de indexarlos.",
+              "Introducir contenido manipulado o falso en documentos, repositorios o memoria para sesgar o engañar futuras respuestas.",
+              "Cambiar la zona horaria del servidor de aplicaciones.",
+              "Usar dos modelos distintos en pruebas A/B."
+            ],
+            answer: 1,
+            explanation: "Si una fuente indexada o una memoria persistente acepta contenido sin curar o sin origen confiable, puede contaminar respuestas posteriores."
+          }
+        ]
+      },
+      {
+        id: "owasp_m2_l2",
+        icon: "📦",
+        name: "Cadena de Suministro y AI BOM",
+        desc: "Modelos base, pesos, plugins, conectores y dependencias bajo control",
+        cheatTitle: "Cadena de Suministro y Trazabilidad (AI BOM)",
+        cheatSummary: "Un sistema de IA depende de modelos, adaptadores, conectores, datos y librerías de terceros. Saber qué componentes se usan, de dónde vienen y qué cambios reciben (AI Bill of Materials) es clave para responder rápido ante fallos o vulnerabilidades.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Trazabilidad de Componentes",
+            prompt: "¿Para qué sirve llevar un inventario o trazabilidad (como un AI BOM) de modelos, conectores y fuentes de datos?",
+            options: [
+              "Para evitar escribir documentación técnica en todo el proyecto.",
+              "Para saber rápidamente qué sistemas están expuestos si aparece un fallo en un modelo, conector o dependencia.",
+              "Para que el modelo genere código sin necesidad de pruebas.",
+              "Para eliminar la necesidad de revisar cambios en producción."
+            ],
+            answer: 1,
+            explanation: "Cuando surge una vulnerabilidad o un cambio de comportamiento en un modelo o conector, la trazabilidad permite localizar el impacto sin ir a ciegas."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    unit: 3,
+    title: "Módulo 3: Sistemas Agénticos y Delegación de Acciones",
+    subtitle: "Cuando la IA no solo responde texto, sino que usa herramientas y actúa",
+    lessons: [
+      {
+        id: "owasp_m3_l1",
+        icon: "⚙️",
+        name: "Agentes, Herramientas y Límites",
+        desc: "Principio de mínimo privilegio, aprobación humana y alcance acotado",
+        cheatTitle: "Seguridad en Agentes y Uso de Herramientas",
+        cheatSummary: "Cuanta más autonomía tiene un agente (leer archivos, llamar APIs, escribir código, ejecutar acciones), mayor es el impacto de un error. Aplica mínimo privilegio, herramientas acotadas, trazabilidad de acciones y confirmación humana en pasos sensibles o irreversibles.",
+        questions: [
+          {
+            type: "audit",
+            concept: "OWASP GenAI · Exceso de Privilegios en Agentes",
+            prompt: "Auditoría de diseño: un agente de soporte con acceso a lectura/escritura de tickets y APIs externas lee un texto externo manipulado y ejecuta una acción no prevista. ¿Cuál es el fallo de diseño principal?",
+            options: [
+              "El agente tiene permisos amplios y ejecuta acciones sensibles sin barreras, aislamiento ni validación previa.",
+              "El agente responde con demasiada cortesía al usuario final.",
+              "El agente usa un diccionario de sinónimos demasiado pequeño.",
+              "El agente tarda dos segundos más de lo habitual en responder."
+            ],
+            answer: 0,
+            explanation: "La combinación de entrada no confiable + acceso a herramientas con alto impacto + falta de controles/aprobación es uno de los riesgos centrales en agentes."
+          },
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Guardrails y Aprobación",
+            prompt: "¿Qué acción encaja mejor como control de seguridad antes de que un agente ejecute un cambio irreversible (como borrar registros o enviar una comunicación externa)?",
+            options: [
+              "Pedirle que explique el chiste del día.",
+              "Exigir validación explícita / aprobación humana o una política estricta con alcance y parámetros verificados.",
+              "Duplicar el tamaño del historial de chat.",
+              "Quitar los límites de tiempo de ejecución."
+            ],
+            answer: 1,
+            explanation: "Las acciones de alto impacto o irreversibles requieren controles explícitos, límites claros y, cuando corresponda, supervisión humana."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    unit: 4,
+    title: "Módulo 4: Gobierno, Red Teaming y Respuesta Operativa",
+    subtitle: "Cómo llevar estas ideas al día a día de producto, ingeniería y seguridad",
+    lessons: [
+      {
+        id: "owasp_m4_l1",
+        icon: "🧭",
+        name: "Pruebas Adversarias y Gobierno Práctico",
+        desc: "Probar cómo se rompe el sistema antes de que pase en real y mantener criterios claros",
+        cheatTitle: "Red Teaming, Evaluación y Gobierno",
+        cheatSummary: "La seguridad de una IA no se cierra el día del lanzamiento: requiere pruebas adversarias (simular intentos de engaño o fuga), métricas de comportamiento, registro de incidentes/aprendizajes y criterios claros de riesgo alineados con el negocio.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Red Teaming y Evaluación",
+            prompt: "¿Cuál es el objetivo práctico de hacer pruebas adversarias (Red Teaming) sobre una función de IA antes o después de lanzarla?",
+            options: [
+              "Medir únicamente cuántos caracteres tiene cada respuesta.",
+              "Descubrir de forma controlada cómo puede ser engañada, forzada o inducida a filtrar datos antes de que ocurra en producción.",
+              "Sustituir todas las pruebas unitarias del software tradicional.",
+              "Evitar que los usuarios hagan preguntas complejas."
+            ],
+            answer: 1,
+            explanation: "El Red Teaming busca encontrar puntos ciegos, bordes y rutas de abuso de forma proactiva para corregirlos con criterio."
+          },
+          {
+            type: "mcq",
+            concept: "OWASP GenAI · Gobierno Proporcionado",
+            prompt: "¿Qué caracteriza a un buen enfoque de gobierno de seguridad en IA?",
+            options: [
+              "Listas interminables de burocracia desconectadas de cómo trabaja el equipo.",
+              "Criterios claros, proporcionales al riesgo del caso de uso, con responsables, revisión continua y aprendizaje ante incidentes.",
+              "Bloquear cualquier experimento o prototipo sin analizar el riesgo real.",
+              "Confiar en que el proveedor del modelo resuelve por sí solo la seguridad de tu aplicación."
+            ],
+            answer: 1,
+            explanation: "El gobierno útil es proporcional al impacto del sistema y ayuda a tomar decisiones rápidas y responsables a lo largo de todo su ciclo de vida."
+          }
+        ]
+      }
+    ]
+  }
+];
+
     const CURRICULUM = [
   {
     unit: 1,
@@ -2149,7 +2434,22 @@
     };
 
     let state = loadState();
+    let activeCourse = localStorage.getItem("filtroia_active_course") || "augmented";
     let currentLesson = null;
+
+    function getActiveCurriculum() {
+      return activeCourse === "owasp" ? OWASP_CURRICULUM : CURRICULUM;
+    }
+
+    function switchCourse(courseKey) {
+      activeCourse = courseKey;
+      localStorage.setItem("filtroia_active_course", courseKey);
+      document.getElementById("course-btn-augmented").classList.toggle("active", courseKey === "augmented");
+      document.getElementById("course-btn-owasp").classList.toggle("active", courseKey === "owasp");
+      renderPath();
+      renderCheatSheet();
+      updateHeaderStats();
+    }
     let currentQuestionIdx = 0;
     let selectedOption = null;
     let orderedSelection = [];
@@ -2181,7 +2481,7 @@
     }
 
     function getAllLessonsFlat() {
-      return CURRICULUM.flatMap(u => u.lessons.map(l => ({ ...l, unitTitle: u.title, unitNum: u.unit })));
+      return getActiveCurriculum().flatMap(u => u.lessons.map(l => ({ ...l, unitTitle: u.title, unitNum: u.unit })));
     }
 
     function getRankLabel(completedCount, totalCount) {
@@ -2620,6 +2920,8 @@
     }
 
     // Init
+    document.getElementById("course-btn-augmented").classList.toggle("active", activeCourse === "augmented");
+    document.getElementById("course-btn-owasp").classList.toggle("active", activeCourse === "owasp");
     saveState();
     renderPath();
     renderCheatSheet();
