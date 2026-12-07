@@ -811,7 +811,7 @@
             ]
           },
           {
-            id: "u1_l2",
+            id: "u1_c2",
             icon: "⚖️",
             name: "Amplificación vs. Sustitución",
             desc: "Usa la IA para explorar opciones y multiplicar tu criterio, no para apagarlo.",
@@ -834,11 +834,7 @@
               {
                 type: "audit",
                 concept: "Antipatrón: Delegación Ciega",
-                prompt: "Audita este prompt de un desarrollador:
-
-'Crea el sistema de autenticación completo con roles, tokens y recuperación de contraseña. Hazlo como creas mejor.'
-
-¿Cuál es el fallo principal?",
+                prompt: "Audita este prompt de un desarrollador:\n\n'Crea el sistema de autenticación completo con roles, tokens y recuperación de contraseña. Hazlo como creas mejor.'\n\n¿Cuál es el fallo principal?",
                 options: [
                   "Es demasiado corto para que el modelo entienda el idioma",
                   "Delega decisiones críticas de seguridad, almacenamiento de sesiones y arquitectura sin restricciones",
@@ -917,11 +913,7 @@
               {
                 type: "audit",
                 concept: "Antipatrón: Context Rot (Degradación del Contexto)",
-                prompt: "Audita esta situación:
-
-Llevas 45 mensajes en el mismo hilo: empezaste diseñando la BD, luego cambiaste de ORM, después depuraste CSS y ahora pides optimizar una consulta SQL. La IA empieza a mezclar nombres de tablas antiguas.
-
-¿Qué patrón debes aplicar?",
+                prompt: "Audita esta situación:\n\nLlevas 45 mensajes en el mismo hilo: empezaste diseñando la BD, luego cambiaste de ORM, después depuraste CSS y ahora pides optimizar una consulta SQL. La IA empieza a mezclar nombres de tablas antiguas.\n\n¿Qué patrón debes aplicar?",
                 options: [
                   "Repetir en mayúsculas los nombres de las tablas al final del prompt",
                   "Abrir una sesión limpia (Fresh Context) solo con el esquema actual y la consulta a optimizar",
@@ -999,16 +991,8 @@ Llevas 45 mensajes en el mismo hilo: empezaste diseñando la BD, luego cambiaste
               {
                 type: "audit",
                 concept: "Auditoría de Especificación",
-                prompt: "Audita este prompt:
-
-'Haz una función normalizePhone(phone) que limpie teléfonos españoles para guardarlos en BD.'
-
-¿Qué falta para evitar bugs sutiles?",
-                code: "// ¿Qué pasa con:
-// '+34 600-123-456'
-// '0034600123456'
-// '600 12 34 56'
-// '12345' (inválido) o null?",
+                prompt: "Audita este prompt:\n\n'Haz una función normalizePhone(phone) que limpie teléfonos españoles para guardarlos en BD.'\n\n¿Qué falta para evitar bugs sutiles?",
+                code: "// ¿Qué pasa con:\n// '+34 600-123-456'\n// '0034600123456'\n// '600 12 34 56'\n// '12345' (inválido) o null?",
                 options: [
                   "Falta pedirle que use expresiones regulares avanzadas",
                   "Faltan ejemplos concretos de entrada/salida (few-shot) y cómo tratar prefijos (+34/0034) y números inválidos",
@@ -1088,10 +1072,7 @@ Llevas 45 mensajes en el mismo hilo: empezaste diseñando la BD, luego cambiaste
                 type: "audit",
                 concept: "Auditoría de Tests Generados por IA",
                 prompt: "La IA genera este test para tu función de descuentos. ¿Qué problema grave tiene?",
-                code: "test('calcula descuento', () => {
-  const res = applyDiscount(100, 20);
-  expect(res).toBeDefined();
-});",
+                code: "test('calcula descuento', () => {\n  const res = applyDiscount(100, 20);\n  expect(res).toBeDefined();\n});",
                 options: [
                   "Usa demasiadas variables",
                   "Es una aserción débil (tautológica/superficial): solo comprueba que no sea undefined, no que valga 80 ni prueba límites",
@@ -1169,13 +1150,7 @@ Llevas 45 mensajes en el mismo hilo: empezaste diseñando la BD, luego cambiaste
               {
                 type: "audit",
                 concept: "Antipatrón: Escopetazo de Parches (Patch Spiral)",
-                prompt: "Audita este diff generado por IA tras fallar una petición fetch:
-
-- añade `try/catch` vacío que silencia el error
-- añade `setTimeout(..., 500)` 'por si no cargó'
-- duplica el estado en dos variables
-
-¿Qué debes hacer?",
+                prompt: "Audita este diff generado por IA tras fallar una petición fetch:\n\n- añade `try/catch` vacío que silencia el error\n- añade `setTimeout(..., 500)` 'por si no cargó'\n- duplica el estado en dos variables\n\n¿Qué debes hacer?",
                 options: [
                   "Aceptarlo porque ya no sale el error en consola",
                   "Rechazar el diff: está ocultando síntomas e introduciendo race conditions en lugar de resolver la causa raíz",
@@ -1362,7 +1337,6 @@ Llevas 45 mensajes en el mismo hilo: empezaste diseñando la BD, luego cambiaste
         if (!raw) return { ...DEFAULT_STATE };
         const parsed = JSON.parse(raw);
         const merged = { ...DEFAULT_STATE, ...parsed };
-        // Update daily streak gracefully
         const today = new Date().toISOString().slice(0, 10);
         if (merged.lastActiveDate !== today) {
           const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
@@ -1558,7 +1532,7 @@ Llevas 45 mensajes en el mismo hilo: empezaste diseñando la BD, luego cambiaste
           ${q.concept}
         </div>
         <div class="question-type-badge ${badge.cls}">${badge.label}</div>
-        <div class="question-text">${q.prompt.replace(/\n/g, "<br>")}</div>
+        <div class="question-text">${escapeHtml(q.prompt).replace(/\n/g, "<br>")}</div>
       `;
 
       if (q.code) {

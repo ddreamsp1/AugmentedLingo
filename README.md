@@ -4,7 +4,7 @@ Aplicación web interactiva estilo Duolingo para dominar todos los principios y 
 
 ## Contenido del temario completo (6 Unidades · 14 Lecciones)
 
-1. **Unidad 1: Mentalidad y Fundamentos** — El Rol del Piloto, Human-in-the-Loop y Gestión de la Incertidumbre.
+1. **Unidad 1: Mentalidad y Fundamentos** — El Rol del Piloto, Human-in-the-Loop y Amplificación vs. Sustitución.
 2. **Unidad 2: Contexto e Higiene de Sesión** — Curación de Contexto, Fresh Context y Mapas del Repositorio.
 3. **Unidad 3: Especificación y Descomposición** — Baby Steps & Vertical Slicing, Contratos y Ejemplos (Few-Shot).
 4. **Unidad 4: Tests como Ancla y Verificación** — TDD Asistido por IA, Casos Borde e Invariantes.
@@ -24,4 +24,4 @@ AugmentedLingo/
 
 - **En local:** abre `index.html` directamente en tu navegador.
 - **En GitHub Pages:** activa **Settings → Pages → Branch: `main` / `/ (root)`**.
-- **Sincronización entre dispositivos:** usa el botón ⚙️ para exportar o importar tu progreso en JSON (compatible con partidas anteriores).
+- **Sincronización entre dispositivos:** usa el botón ⚙️ para exportar o importar tu progreso en JSON.
