@@ -761,6 +761,8 @@
         <button class="secondary-btn" onclick="refillHearts()">❤️ Recargar 5 vidas gratis</button>
         <button class="secondary-btn" onclick="exportProgress()">⬇️ Exportar progreso (JSON)</button>
         <button class="secondary-btn" onclick="triggerImport()">⬆️ Importar progreso (JSON)</button>
+        <button class="secondary-btn" style="color: var(--green); border-color: var(--green-dark);" onclick="restoreInitialProgress()">♻️ Restaurar progreso previo (345 XP)</button>
+        <button class="secondary-btn" style="color: var(--purple); border-color: var(--purple);" onclick="hackJumpToUnit4()">⚡ Hack: Saltar a Unidad 4</button>
         <input type="file" id="import-file" accept=".json" class="hidden" onchange="importProgress(event)" />
         <button class="secondary-btn" style="color: var(--red); border-color: var(--red-dark);" onclick="resetProgress()">🗑️ Reiniciar todo el progreso</button>
         <button class="primary-btn" onclick="closeSettings()">Cerrar</button>
@@ -811,7 +813,7 @@
             ]
           },
           {
-            id: "u1_c2",
+            id: "u1_l2_alt",
             icon: "⚖️",
             name: "Amplificación vs. Sustitución",
             desc: "Usa la IA para explorar opciones y multiplicar tu criterio, no para apagarlo.",
@@ -890,7 +892,7 @@
             ]
           },
           {
-            id: "u2_c2",
+            id: "u2_l2_alt",
             icon: "🗺️",
             name: "Mapas y Anclajes del Repo",
             desc: "Orienta al modelo en proyectos reales sin saturarlo.",
@@ -968,7 +970,7 @@
             ]
           },
           {
-            id: "u3_c2",
+            id: "u3_l1_alt",
             icon: "📐",
             name: "Contratos y Few-Shot",
             desc: "Define firmas, tipos y ejemplos de entrada/salida antes del cuerpo.",
@@ -1048,7 +1050,7 @@
             ]
           },
           {
-            id: "u4_c2",
+            id: "u4_l2",
             icon: "🔒",
             name: "Invariantes y Tests de Caracterización",
             desc: "Protege lo que nunca debe romperse antes de tocar el código.",
@@ -1128,7 +1130,7 @@
             ]
           },
           {
-            id: "u5_c2",
+            id: "u5_l2",
             icon: "🩺",
             name: "Depuración Quirúrgica",
             desc: "Evita la espiral de parches aleatorios cuando algo falla.",
@@ -1163,7 +1165,7 @@
             ]
           },
           {
-            id: "u5_c3",
+            id: "u5_l3",
             icon: "🏗️",
             name: "Refactorización Controlada",
             desc: "Limpia código y evita la sobreingeniería generada por IA.",
@@ -1242,7 +1244,7 @@
             ]
           },
           {
-            id: "u6_c2",
+            id: "u6_l2",
             icon: "🤖",
             name: "Límites de Autonomía (Agentes)",
             desc: "Cuándo dejar ejecutar herramientas y cuándo exigir aprobación.",
@@ -1277,7 +1279,7 @@
             ]
           },
           {
-            id: "u6_c3",
+            id: "u6_l3",
             icon: "🤝",
             name: "Trazabilidad y Equipo",
             desc: "No envíes código que no puedas explicar en una Pull Request.",
@@ -1738,6 +1740,49 @@
         }
       };
       reader.readAsText(file);
+    }
+
+
+    function restoreInitialProgress() {
+      if (confirm("¿Restaurar el progreso de 345 XP y las 6 lecciones iniciales?")) {
+        state = {
+          xp: 345,
+          hearts: 5,
+          streak: 1,
+          lastActiveDate: new Date().toISOString().slice(0, 10),
+          completedLessons: ["u1_l1", "u1_l2", "u2_l1", "u2_l2", "u3_l1", "u3_l2"]
+        };
+        saveState();
+        renderPath();
+        renderCheatSheet();
+        closeSettings();
+      }
+    }
+
+
+    function hackJumpToUnit4() {
+      if (confirm("¿Activar hack para saltar directamente a la Unidad 4 (desbloquea Unidades 1-3 y desbloquea la Unidad 4)?")) {
+        const unit1to3Ids = CURRICULUM
+          .filter(u => u.unit <= 3)
+          .flatMap(u => u.lessons.map(l => l.id));
+        const mergedCompleted = Array.from(new Set([...state.completedLessons, ...unit1to3Ids]));
+        state = {
+          ...state,
+          xp: Math.max(state.xp, 360),
+          hearts: 5,
+          lastActiveDate: new Date().toISOString().slice(0, 10),
+          completedLessons: mergedCompleted
+        };
+        saveState();
+        renderPath();
+        renderCheatSheet();
+        closeSettings();
+        // Scroll smoothly to Unit 4 if present
+        const unitCards = document.querySelectorAll(".unit-card");
+        if (unitCards[3]) {
+          unitCards[3].scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
     }
 
     function resetProgress() {
