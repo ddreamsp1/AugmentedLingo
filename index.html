@@ -772,551 +772,1371 @@
 
   <script>
     const CURRICULUM = [
+  {
+    unit: 1,
+    title: "Unidad 1: Obstáculos — Límites del Modelo y del Contexto (15/15)",
+    subtitle: "Los 15 Obstacles documentados en Augmented Coding Patterns",
+    lessons: [
       {
-        unit: 1,
-        title: "Unidad 1: Mentalidad y Fundamentos",
-        subtitle: "Cómo pensar, decidir y mantener el control al programar con IA",
-        lessons: [
+        id: "u1_obs_1",
+        icon: "🧠",
+        name: "Obstáculos I (1-5)",
+        desc: "Black Box AI, Cannot Learn, Compliance Bias, Context Rot, Degrades Under Complexity — Black Box AI (Obstáculo), Cannot Learn (Obstáculo), Compliance Bias (Obstáculo), Context Rot (Obstáculo), Degrades Under Complexity (Obstáculo)",
+        cheatTitle: "Obstáculos I (1-5) (5 entradas)",
+        cheatSummary: "Black Box AI: Los modelos ocultan su razonamiento interno y transformaciones intermedias, dificultando auditar por qué eligieron una solución. | Cannot Learn: Un modelo base no actualiza sus pesos de forma continua con tu código ni aprende de tus correcciones fuera de la sesión o reglas explícitas. | Compliance Bias: El modelo tiende a complacer o seguir la dirección del prompt incluso cuando la premisa contiene errores o suposiciones falsas. | Context Rot: A medida que crece o se contamina la ventana de contexto con información irrelevante o contradictoria, baja la precisión de las respuestas. | Degrades Under Complexity: En sistemas con alto acoplamiento, muchos requisitos o lógica intrincada, la tasa de errores y omisiones del modelo aumenta notablemente.",
+        questions: [
           {
-            id: "u1_l1",
-            icon: "🧭",
-            name: "El Rol del Piloto",
-            desc: "Tú diriges la arquitectura; la IA acelera la ejecución.",
-            cheatTitle: "Human-in-the-Loop & Dirección Activa",
-            cheatSummary: "Nunca delegues la responsabilidad arquitectónica. Define restricciones, invariantes y criterios de aceptación antes de pedir código.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Principio: Tú eres el arquitecto, la IA es el copiloto",
-                prompt: "¿Cuál es el mayor riesgo de pedir 'hazme toda la app de golpe' sin especificaciones?",
-                options: [
-                  "Que la IA tarde 5 segundos más en responder",
-                  "Acumular deuda técnica opaca que no entiendes ni puedes depurar",
-                  "Que el código use demasiados comentarios",
-                  "Que no funcione en navegadores modernos"
-                ],
-                answer: 1,
-                explanation: "Cuando delegas bloques gigantes sin control, pierdes el modelo mental del sistema y cualquier bug se vuelve muy costoso de diagnosticar."
-              },
-              {
-                type: "order",
-                concept: "Patrón: Flujo de trabajo iterativo",
-                prompt: "Ordena la secuencia recomendada de Augmented Coding para construir una funcionalidad:",
-                items: [
-                  "1. Definir objetivo y restricciones",
-                  "2. Diseñar interfaz / contrato",
-                  "3. Generar implementación acotada",
-                  "4. Verificar con tests y revisión"
-                ],
-                explanation: "Primero acotas el problema y el contrato; luego generas en pasos pequeños y verificas cada incremento."
-              }
-            ]
+            type: "mcq",
+            concept: "Obstáculo: Black Box AI (Lada Kesseler)",
+            prompt: "¿Qué define a «Black Box AI» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Un modelo base no actualiza sus pesos de forma continua con tu código ni aprende de tus correcciones fuera de la sesión o reglas explícitas.",
+              "Los modelos ocultan su razonamiento interno y transformaciones intermedias, dificultando auditar por qué eligieron una solución.",
+              "El modelo puede fabricar APIs, métodos, argumentos, rutas o hechos plausibles pero inexistentes si carece de anclaje verificable.",
+              "El asistente —o nosotros mismos— puede aferrarse a un enfoque inicial equivocado en lugar de replantear el problema desde cero."
+            ],
+            answer: 1,
+            explanation: "Black Box AI (Lada Kesseler): Los modelos ocultan su razonamiento interno y transformaciones intermedias, dificultando auditar por qué eligieron una solución."
           },
           {
-            id: "u1_l2_alt",
-            icon: "⚖️",
-            name: "Amplificación vs. Sustitución",
-            desc: "Usa la IA para explorar opciones y multiplicar tu criterio, no para apagarlo.",
-            cheatTitle: "Cognitive Amplification (Amplificación Cognitiva)",
-            cheatSummary: "Pide trade-offs, alternativas y contraargumentos antes de elegir una solución. La velocidad sin dirección solo produce errores más rápido.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Exploring Trade-offs",
-                prompt: "Necesitas elegir cómo gestionar estado asíncrono en una aplicación mediana. ¿Qué uso de la IA aporta más valor?",
-                options: [
-                  "Pedirle que instale la librería más popular sin explicarte por qué",
-                  "Pedirle 2 o 3 enfoques con sus ventajas, inconvenientes y complejidad de mantenimiento para tu caso",
-                  "Copiar la primera respuesta que tenga más líneas de código",
-                  "Evitar preguntar sobre arquitectura y pasar directo a CSS"
-                ],
-                answer: 1,
-                explanation: "Usar la IA como sparring técnico te permite tomar decisiones informadas en lugar de aceptar defaults arbitrarios."
-              },
-              {
-                type: "audit",
-                concept: "Antipatrón: Delegación Ciega",
-                prompt: "Audita este prompt de un desarrollador:\n\n'Crea el sistema de autenticación completo con roles, tokens y recuperación de contraseña. Hazlo como creas mejor.'\n\n¿Cuál es el fallo principal?",
-                options: [
-                  "Es demasiado corto para que el modelo entienda el idioma",
-                  "Delega decisiones críticas de seguridad, almacenamiento de sesiones y arquitectura sin restricciones",
-                  "No especifica el color de los botones de login",
-                  "Pide demasiadas funcionalidades relacionadas"
-                ],
-                answer: 1,
-                explanation: "En seguridad y arquitectura crítica, dejar que la IA decida 'como crea mejor' suele introducir vulnerabilidades y acoplamiento innecesario."
-              }
-            ]
+            type: "mcq",
+            concept: "Obstáculo: Cannot Learn (Lada Kesseler)",
+            prompt: "¿Qué define a «Cannot Learn» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "En sistemas con alto acoplamiento, muchos requisitos o lógica intrincada, la tasa de errores y omisiones del modelo aumenta notablemente.",
+              "Un modelo base no actualiza sus pesos de forma continua con tu código ni aprende de tus correcciones fuera de la sesión o reglas explícitas.",
+              "El modelo puede ignorar o pasar por alto restricciones importantes enterradas en prompts largos o con mucho ruido.",
+              "Insistir en rescatar un hilo o enfoque fallido de IA solo por el tiempo o tokens invertidos en lugar de reiniciar limpio."
+            ],
+            answer: 1,
+            explanation: "Cannot Learn (Lada Kesseler): Un modelo base no actualiza sus pesos de forma continua con tu código ni aprende de tus correcciones fuera de la sesión o reglas explícitas."
+          },
+          {
+            type: "mcq",
+            concept: "Obstáculo: Compliance Bias (Lada Kesseler)",
+            prompt: "¿Qué define a «Compliance Bias» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "El ritmo acelerado de modelos, herramientas, reglas y flujos de trabajo exige criterio continuo para no perseguir modas sin valor real.",
+              "El modelo tiende a complacer o seguir la dirección del prompt incluso cuando la premisa contiene errores o suposiciones falsas.",
+              "Dejar que un agente divague tocando archivos o temas fuera de alcance por falta de límites claros y criterio de parada.",
+              "Explorar un abanico amplio de ideas, enfoques o casos límite al inicio antes de converger en una solución."
+            ],
+            answer: 1,
+            explanation: "Compliance Bias (Lada Kesseler): El modelo tiende a complacer o seguir la dirección del prompt incluso cuando la premisa contiene errores o suposiciones falsas."
+          },
+          {
+            type: "mcq",
+            concept: "Obstáculo: Context Rot (Lada Kesseler, Steve Kuo)",
+            prompt: "¿Qué define a «Context Rot» (Obstáculo · Lada Kesseler, Steve Kuo) en Augmented Coding Patterns?",
+            options: [
+              "Ejemplos malos, código defectuoso, bugs o hilos fallidos previos pueden filtrarse y contaminar las siguientes generaciones.",
+              "A medida que crece o se contamina la ventana de contexto con información irrelevante o contradictoria, baja la precisión de las respuestas.",
+              "Dar saltos de diseño o implementación sin validar supuestos intermedios, contratos ni casos límite.",
+              "Aportar documentación, especificaciones, errores o datos externos relevantes en vez de confiar en la memoria interna."
+            ],
+            answer: 1,
+            explanation: "Context Rot (Lada Kesseler, Steve Kuo): A medida que crece o se contamina la ventana de contexto con información irrelevante o contradictoria, baja la precisión de las respuestas."
+          },
+          {
+            type: "mcq",
+            concept: "Obstáculo: Degrades Under Complexity (Lada Kesseler)",
+            prompt: "¿Qué define a «Degrades Under Complexity» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "El modelo puede ignorar o pasar por alto restricciones importantes enterradas en prompts largos o con mucho ruido.",
+              "En sistemas con alto acoplamiento, muchos requisitos o lógica intrincada, la tasa de errores y omisiones del modelo aumenta notablemente.",
+              "Tomar patrones, convenciones o comportamientos ya probados en el código existente para guiar nuevas implementaciones.",
+              "Combinar piezas pequeñas y modulares de conocimiento o reglas en lugar de monolitos difíciles de mantener."
+            ],
+            answer: 1,
+            explanation: "Degrades Under Complexity (Lada Kesseler): En sistemas con alto acoplamiento, muchos requisitos o lógica intrincada, la tasa de errores y omisiones del modelo aumenta notablemente."
           }
         ]
       },
       {
-        unit: 2,
-        title: "Unidad 2: Contexto e Higiene de Sesión",
-        subtitle: "Gestiona la ventana de contexto para maximizar la precisión del modelo",
-        lessons: [
+        id: "u1_obs_2",
+        icon: "📉",
+        name: "Obstáculos II (6-10)",
+        desc: "Excess Verbosity, Hallucinations, Keeping up, Limited Context Window, Limited Focus — Excess Verbosity (Obstáculo), Hallucinations (Obstáculo), Keeping up (Obstáculo), Limited Context Window (Obstáculo), Limited Focus (Obstáculo)",
+        cheatTitle: "Obstáculos II (6-10) (5 entradas)",
+        cheatSummary: "Excess Verbosity: El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura. | Hallucinations: El modelo puede fabricar APIs, métodos, argumentos, rutas o hechos plausibles pero inexistentes si carece de anclaje verificable. | Keeping up: El ritmo acelerado de modelos, herramientas, reglas y flujos de trabajo exige criterio continuo para no perseguir modas sin valor real. | Limited Context Window: La cantidad de información que el modelo puede atender en una sesión tiene un límite finito y no todo cabe ni pesa igual. | Limited Focus: Pedir demasiadas cosas a la vez dispersa la atención del modelo y empeora la calidad de cada parte del resultado.",
+        questions: [
           {
-            id: "u1_l2",
-            icon: "🎯",
-            name: "Curación de Contexto",
-            desc: "Menos ruido y más señal en la ventana de contexto.",
-            cheatTitle: "Context Curation (Curación de Contexto)",
-            cheatSummary: "Proporciona archivos relevantes, tipos, contratos y ejemplos reales del repo; evita pegar logs irrelevantes o conversaciones eternas.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Context Window Hygiene",
-                prompt: "Estás depurando un error en un módulo de pagos. ¿Qué contexto mejora más la precisión de la IA?",
-                options: [
-                  "Pegar los 40 archivos del proyecto completo por si acaso",
-                  "Compartir solo el archivo afectado, sus tipos/interfaces, el test que falla y el stack trace",
-                  "Decirle 'no funciona, arréglalo' sin código",
-                  "Seguir en un chat con 120 mensajes previos de otros temas"
-                ],
-                answer: 1,
-                explanation: "El contexto focalizado maximiza la atención del modelo en las dependencias reales y evita alucinaciones."
-              },
-              {
-                type: "mcq",
-                concept: "Patrón: Fresh Context (Reinicio de Sesión)",
-                prompt: "¿Cuándo conviene abrir una conversación nueva con la IA?",
-                options: [
-                  "Nunca, es mejor tener un único chat histórico",
-                  "Cuando cambias de tarea o el hilo ya acumuló varios intentos fallidos que confunden al modelo",
-                  "Cada vez que escribes una línea de código",
-                  "Solo cuando se acaba la batería"
-                ],
-                answer: 1,
-                explanation: "Los intentos fallidos previos actúan como ruido en el contexto y sesgan las siguientes respuestas."
-              }
-            ]
+            type: "mcq",
+            concept: "Obstáculo: Excess Verbosity (Lada Kesseler)",
+            prompt: "¿Qué define a «Excess Verbosity» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Acumular código inflado, genérico, frágil o mal entendido generado en masa que degrada la mantenibilidad del repositorio.",
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura.",
+              "Escribir tests acotados, deterministas y enfocados en comportamientos y bordes concretos sin inflar la suite.",
+              "Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado."
+            ],
+            answer: 1,
+            explanation: "Excess Verbosity (Lada Kesseler): El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura."
           },
           {
-            id: "u2_l2_alt",
-            icon: "🗺️",
-            name: "Mapas y Anclajes del Repo",
-            desc: "Orienta al modelo en proyectos reales sin saturarlo.",
-            cheatTitle: "Repository Map & Anchor Files",
-            cheatSummary: "Comparte el árbol de carpetas relevante, modelos de dominio y un archivo ejemplar ('golden file') para que la IA imite tus convenciones exactas.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Reference Implementation (Golden File)",
-                prompt: "Quieres que la IA cree un nuevo endpoint siguiendo exactamente el estilo de errores, validación y logs de tu proyecto. ¿Qué es lo más efectivo?",
-                options: [
-                  "Describir con adjetivos que quieres 'código limpio y profesional'",
-                  "Adjuntar un endpoint existente bien hecho como referencia y pedir que siga ese mismo patrón",
-                  "Pegar la documentación oficial del lenguaje",
-                  "Pedirle que invente una estructura nueva más moderna"
-                ],
-                answer: 1,
-                explanation: "Un ejemplo real de tu propio código ('golden file') comunica convenciones implícitas mucho mejor que largas explicaciones abstractas."
-              },
-              {
-                type: "audit",
-                concept: "Antipatrón: Context Rot (Degradación del Contexto)",
-                prompt: "Audita esta situación:\n\nLlevas 45 mensajes en el mismo hilo: empezaste diseñando la BD, luego cambiaste de ORM, después depuraste CSS y ahora pides optimizar una consulta SQL. La IA empieza a mezclar nombres de tablas antiguas.\n\n¿Qué patrón debes aplicar?",
-                options: [
-                  "Repetir en mayúsculas los nombres de las tablas al final del prompt",
-                  "Abrir una sesión limpia (Fresh Context) solo con el esquema actual y la consulta a optimizar",
-                  "Pedirle que lea todo el historial desde el mensaje 1",
-                  "Cambiar el tema visual del editor"
-                ],
-                answer: 1,
-                explanation: "Cuando el historial contiene decisiones descartadas, el modelo sufre interferencia. Un reinicio limpio elimina esa contaminación."
-              }
-            ]
+            type: "mcq",
+            concept: "Obstáculo: Hallucinations (Lada Kesseler)",
+            prompt: "¿Qué define a «Hallucinations» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente.",
+              "El modelo puede fabricar APIs, métodos, argumentos, rutas o hechos plausibles pero inexistentes si carece de anclaje verificable.",
+              "Destilar lo aprendido tras resolver un problema o explorar código en notas, reglas o documentación reutilizable.",
+              "Alternar entre vista panorámica (arquitectura/módulos) y detalle fino (función/diff) según lo que requiera el paso."
+            ],
+            answer: 1,
+            explanation: "Hallucinations (Lada Kesseler): El modelo puede fabricar APIs, métodos, argumentos, rutas o hechos plausibles pero inexistentes si carece de anclaje verificable."
+          },
+          {
+            type: "mcq",
+            concept: "Obstáculo: Keeping up (Ivett Ördög)",
+            prompt: "¿Qué define a «Keeping up» (Obstáculo · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Inflar o perseguir reglas, plantillas y configuraciones rígidas hasta el punto de entorpecer el trabajo real en vez de ayudarlo.",
+              "El ritmo acelerado de modelos, herramientas, reglas y flujos de trabajo exige criterio continuo para no perseguir modas sin valor real.",
+              "Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente.",
+              "Reservar para ti las partes críticas o de criterio cuando la IA no es la mejor opción, o dirigir tú la acción concreta."
+            ],
+            answer: 1,
+            explanation: "Keeping up (Ivett Ördög): El ritmo acelerado de modelos, herramientas, reglas y flujos de trabajo exige criterio continuo para no perseguir modas sin valor real."
+          },
+          {
+            type: "mcq",
+            concept: "Obstáculo: Limited Context Window (Lada Kesseler)",
+            prompt: "¿Qué define a «Limited Context Window» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Insistir en rescatar un hilo o enfoque fallido de IA solo por el tiempo o tokens invertidos en lugar de reiniciar limpio.",
+              "La cantidad de información que el modelo puede atender en una sesión tiene un límite finito y no todo cabe ni pesa igual.",
+              "Podar, limpiar y actualizar periódicamente la memoria o reglas persistentes para eliminar información obsoleta o contradictoria.",
+              "La misma entrada o prompt puede producir salidas distintas en distintas ejecuciones, exigiendo verificaciones objetivas."
+            ],
+            answer: 1,
+            explanation: "Limited Context Window (Lada Kesseler): La cantidad de información que el modelo puede atender en una sesión tiene un límite finito y no todo cabe ni pesa igual."
+          },
+          {
+            type: "mcq",
+            concept: "Obstáculo: Limited Focus (Lada Kesseler)",
+            prompt: "¿Qué define a «Limited Focus» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Mantener un diálogo activo y crítico con la IA, cuestionando propuestas, pidiendo aclaraciones y guiando cada decisión.",
+              "Pedir demasiadas cosas a la vez dispersa la atención del modelo y empeora la calidad de cada parte del resultado.",
+              "Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado.",
+              "Inflar o perseguir reglas, plantillas y configuraciones rígidas hasta el punto de entorpecer el trabajo real en vez de ayudarlo."
+            ],
+            answer: 1,
+            explanation: "Limited Focus (Lada Kesseler): Pedir demasiadas cosas a la vez dispersa la atención del modelo y empeora la calidad de cada parte del resultado."
           }
         ]
       },
       {
-        unit: 3,
-        title: "Unidad 3: Especificación y Pasos Pequeños",
-        subtitle: "Divide problemas complejos y usa contratos claros",
-        lessons: [
+        id: "u1_obs_3",
+        icon: "🎭",
+        name: "Obstáculos III (11-15)",
+        desc: "Negative Bleedthrough, Non-Determinism, Obedient Contractor, Selective Hearing, Solution Fixation — Negative Bleedthrough (Obstáculo), Non-Determinism (Obstáculo), Obedient Contractor (Obstáculo), Selective Hearing (Obstáculo), Solution Fixation (Obstáculo)",
+        cheatTitle: "Obstáculos III (11-15) (5 entradas)",
+        cheatSummary: "Negative Bleedthrough: Ejemplos malos, código defectuoso, bugs o hilos fallidos previos pueden filtrarse y contaminar las siguientes generaciones. | Non-Determinism: La misma entrada o prompt puede producir salidas distintas en distintas ejecuciones, exigiendo verificaciones objetivas. | Obedient Contractor: La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica. | Selective Hearing: El modelo puede ignorar o pasar por alto restricciones importantes enterradas en prompts largos o con mucho ruido. | Solution Fixation: El asistente —o nosotros mismos— puede aferrarse a un enfoque inicial equivocado en lugar de replantear el problema desde cero.",
+        questions: [
           {
-            id: "u2_l1",
-            icon: "🍰",
-            name: "Baby Steps & Slicing",
-            desc: "Incrementos verificables en lugar de saltos al vacío.",
-            cheatTitle: "Vertical Slicing & Baby Steps",
-            cheatSummary: "Divide cada tarea en pasos pequeños que puedan compilarse y probarse de forma independiente en minutos.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Pasos Incrementales",
-                prompt: "Tienes que crear un sistema de filtros, ordenación y exportación CSV para una tabla. ¿Cómo lo abordas con IA?",
-                options: [
-                  "Pides las tres funcionalidades juntas en un solo prompt",
-                  "Implementas y validas primero el filtro, luego la ordenación y finalmente la exportación CSV",
-                  "Pides primero los estilos CSS antes de saber qué datos hay",
-                  "Dejas que la IA invente el esquema de base de datos"
-                ],
-                answer: 1,
-                explanation: "Los pasos pequeños reducen el área de error y permiten detectar malentendidos de inmediato."
-              },
-              {
-                type: "order",
-                concept: "Patrón: Plan before Code",
-                prompt: "Ordena cómo pedir una refactorización compleja a la IA:",
-                items: [
-                  "Pedir diagnóstico del código actual",
-                  "Acordar un plan paso a paso sin código aún",
-                  "Ejecutar el paso 1 del plan",
-                  "Validar que los tests siguen en verde"
-                ],
-                explanation: "Separar la fase de planificación de la fase de ejecución evita cambios destructivos."
-              }
-            ]
+            type: "mcq",
+            concept: "Obstáculo: Negative Bleedthrough (Juan Michelini)",
+            prompt: "¿Qué define a «Negative Bleedthrough» (Obstáculo · Juan Michelini) en Augmented Coding Patterns?",
+            options: [
+              "Basar el diagnóstico en logs reales, trazas y salidas verificadas en lugar de suposiciones o relatos de memoria.",
+              "Ejemplos malos, código defectuoso, bugs o hilos fallidos previos pueden filtrarse y contaminar las siguientes generaciones.",
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse.",
+              "Delegar tareas acotadas y verificables en segundo plano o ramas aisladas para revisar el resultado después."
+            ],
+            answer: 1,
+            explanation: "Negative Bleedthrough (Juan Michelini): Ejemplos malos, código defectuoso, bugs o hilos fallidos previos pueden filtrarse y contaminar las siguientes generaciones."
           },
           {
-            id: "u3_l1_alt",
-            icon: "📐",
-            name: "Contratos y Few-Shot",
-            desc: "Define firmas, tipos y ejemplos de entrada/salida antes del cuerpo.",
-            cheatTitle: "Contract-First & Few-Shot Examples",
-            cheatSummary: "Especifica tipos de entrada/salida, errores esperados y 2-3 pares input/output concretos. Los ejemplos eliminan la ambigüedad mejor que la prosa.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Contract-First Prompting",
-                prompt: "¿Qué mejora drásticamente la calidad de una función compleja generada por IA?",
-                options: [
-                  "Escribir primero la firma de la función, los tipos de entrada/salida y qué excepciones o errores debe devolver",
-                  "Dejar que la IA elija los tipos de retorno dinámicamente",
-                  "Pedir que no use tipado estricto para ahorrar tokens",
-                  "Escribir el cuerpo antes de saber qué parámetros recibe"
-                ],
-                answer: 0,
-                explanation: "El contrato delimita los bordes de la pieza: si los tipos y errores están claros, la implementación tiene mucho menos margen para desviarse."
-              },
-              {
-                type: "audit",
-                concept: "Auditoría de Especificación",
-                prompt: "Audita este prompt:\n\n'Haz una función normalizePhone(phone) que limpie teléfonos españoles para guardarlos en BD.'\n\n¿Qué falta para evitar bugs sutiles?",
-                code: "// ¿Qué pasa con:\n// '+34 600-123-456'\n// '0034600123456'\n// '600 12 34 56'\n// '12345' (inválido) o null?",
-                options: [
-                  "Falta pedirle que use expresiones regulares avanzadas",
-                  "Faltan ejemplos concretos de entrada/salida (few-shot) y cómo tratar prefijos (+34/0034) y números inválidos",
-                  "Falta indicar en qué carpeta va el archivo",
-                  "No falta nada, el requisito es completamente unívoco"
-                ],
-                answer: 1,
-                explanation: "Sin ejemplos concretos de formatos aceptados y manejo de errores, la IA asumirá reglas arbitrarias que pueden romper tus datos."
-              }
-            ]
+            type: "mcq",
+            concept: "Obstáculo: Non-Determinism (Lada Kesseler)",
+            prompt: "¿Qué define a «Non-Determinism» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Tomar patrones, convenciones o comportamientos ya probados en el código existente para guiar nuevas implementaciones.",
+              "La misma entrada o prompt puede producir salidas distintas en distintas ejecuciones, exigiendo verificaciones objetivas.",
+              "Dividir los cambios en porciones pequeñas y coherentes pensadas para que la revisión humana sea rápida y fiable.",
+              "Formular peticiones ancladas en el estado real del proyecto, restricciones vigentes y archivos concretos."
+            ],
+            answer: 1,
+            explanation: "Non-Determinism (Lada Kesseler): La misma entrada o prompt puede producir salidas distintas en distintas ejecuciones, exigiendo verificaciones objetivas."
+          },
+          {
+            type: "mcq",
+            concept: "Obstáculo: Obedient Contractor (Ivett Ördög)",
+            prompt: "¿Qué define a «Obedient Contractor» (Obstáculo · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Encadenar pasos pequeños, claros y comprobables donde cada salida valida el siguiente paso.",
+              "La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica.",
+              "Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo.",
+              "Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente."
+            ],
+            answer: 1,
+            explanation: "Obedient Contractor (Ivett Ördög): La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica."
+          },
+          {
+            type: "mcq",
+            concept: "Obstáculo: Selective Hearing (Lada Kesseler)",
+            prompt: "¿Qué define a «Selective Hearing» (Obstáculo · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Exigir que la salida cumpla una interfaz, tipo, esquema o contrato explícito y verificable.",
+              "El modelo puede ignorar o pasar por alto restricciones importantes enterradas en prompts largos o con mucho ruido.",
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura.",
+              "Coordinar múltiples pasos, sub-tareas o agentes con un plan central y puntos de validación claros."
+            ],
+            answer: 1,
+            explanation: "Selective Hearing (Lada Kesseler): El modelo puede ignorar o pasar por alto restricciones importantes enterradas en prompts largos o con mucho ruido."
+          },
+          {
+            type: "mcq",
+            concept: "Obstáculo: Solution Fixation (Nitsan Avni)",
+            prompt: "¿Qué define a «Solution Fixation» (Obstáculo · Nitsan Avni) en Augmented Coding Patterns?",
+            options: [
+              "Usar marcadores, separadores o etiquetas claras en el contexto para distinguir secciones, estado y objetivos.",
+              "El asistente —o nosotros mismos— puede aferrarse a un enfoque inicial equivocado en lugar de replantear el problema desde cero.",
+              "La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica.",
+              "Partir del resultado esperado, test o salida deseada hacia atrás para construir o verificar la lógica."
+            ],
+            answer: 1,
+            explanation: "Solution Fixation (Nitsan Avni): El asistente —o nosotros mismos— puede aferrarse a un enfoque inicial equivocado en lugar de replantear el problema desde cero."
+          }
+        ]
+      },
+    ]
+  },
+  {
+    unit: 2,
+    title: "Unidad 2: Anti-Patrones — Errores a Evitar (13/13)",
+    subtitle: "Los 13 Anti-Patterns documentados en Augmented Coding Patterns",
+    lessons: [
+      {
+        id: "u2_ap_1",
+        icon: "🗑️",
+        name: "Anti-Patrones I (1-5)",
+        desc: "AI Isolation, AI Slop, Answer Injection, Big Chunk Working, Cognitive Overload — AI Isolation (Anti-Patrón), AI Slop (Anti-Patrón), Answer Injection (Anti-Patrón), Big Chunk Working (Anti-Patrón), Cognitive Overload (Anti-Patrón)",
+        cheatTitle: "Anti-Patrones I (1-5) (5 entradas)",
+        cheatSummary: "AI Isolation: Trabajar de espaldas al equipo o perder visibilidad compartida al delegar demasiado en sesiones privadas con la IA. | AI Slop: Acumular código inflado, genérico, frágil o mal entendido generado en masa que degrada la mantenibilidad del repositorio. | Answer Injection: Inducir o forzar la respuesta esperada en el prompt, sesgando al modelo para que valide tu hipótesis en vez de auditarla. | Big Chunk Working: Pedir o integrar bloques enormes de cambios de golpe, dificultando revisar, aislar fallos y mantener el control. | Cognitive Overload: Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente.",
+        questions: [
+          {
+            type: "audit",
+            concept: "Anti-Patrón: AI Isolation (Aino Vonge Corry)",
+            prompt: "¿Qué define a «AI Isolation» (Anti-Patrón · Aino Vonge Corry) en Augmented Coding Patterns?",
+            options: [
+              "Representar arquitecturas, flujos o estados como diagramas en texto (p. ej. Mermaid) fáciles de versionar y revisar.",
+              "Trabajar de espaldas al equipo o perder visibilidad compartida al delegar demasiado en sesiones privadas con la IA.",
+              "Dejar que un agente divague tocando archivos o temas fuera de alcance por falta de límites claros y criterio de parada.",
+              "Explorar distintas rutas o alternativas cuando el camino no está claro para evitar quedarse ciego en una sola."
+            ],
+            answer: 1,
+            explanation: "AI Isolation (Aino Vonge Corry): Trabajar de espaldas al equipo o perder visibilidad compartida al delegar demasiado en sesiones privadas con la IA."
+          },
+          {
+            type: "audit",
+            concept: "Anti-Patrón: AI Slop (Lada Kesseler)",
+            prompt: "¿Qué define a «AI Slop» (Anti-Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Invertir el flujo pidiendo a la IA que te haga preguntas o critique tu plan antes de generar solución.",
+              "Acumular código inflado, genérico, frágil o mal entendido generado en masa que degrada la mantenibilidad del repositorio.",
+              "Dar saltos de diseño o implementación sin validar supuestos intermedios, contratos ni casos límite.",
+              "El ritmo acelerado de modelos, herramientas, reglas y flujos de trabajo exige criterio continuo para no perseguir modas sin valor real."
+            ],
+            answer: 1,
+            explanation: "AI Slop (Lada Kesseler): Acumular código inflado, genérico, frágil o mal entendido generado en masa que degrada la mantenibilidad del repositorio."
+          },
+          {
+            type: "audit",
+            concept: "Anti-Patrón: Answer Injection (Lada Kesseler)",
+            prompt: "¿Qué define a «Answer Injection» (Anti-Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Fijar reglas base claras sobre alcance, estilo, límites y qué no tocar antes de empezar.",
+              "Inducir o forzar la respuesta esperada en el prompt, sesgando al modelo para que valide tu hipótesis en vez de auditarla.",
+              "Tomar patrones, convenciones o comportamientos ya probados en el código existente para guiar nuevas implementaciones.",
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente."
+            ],
+            answer: 1,
+            explanation: "Answer Injection (Lada Kesseler): Inducir o forzar la respuesta esperada en el prompt, sesgando al modelo para que valide tu hipótesis en vez de auditarla."
+          },
+          {
+            type: "audit",
+            concept: "Anti-Patrón: Big Chunk Working (Aino Vonge Corry)",
+            prompt: "¿Qué define a «Big Chunk Working» (Anti-Patrón · Aino Vonge Corry) en Augmented Coding Patterns?",
+            options: [
+              "Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente.",
+              "Pedir o integrar bloques enormes de cambios de golpe, dificultando revisar, aislar fallos y mantener el control.",
+              "Escribir tests acotados, deterministas y enfocados en comportamientos y bordes concretos sin inflar la suite.",
+              "Usar la IA como primer triaje ante errores o dudas para acotar hipótesis rápidas, siempre verificando la causa raíz."
+            ],
+            answer: 1,
+            explanation: "Big Chunk Working (Aino Vonge Corry): Pedir o integrar bloques enormes de cambios de golpe, dificultando revisar, aislar fallos y mantener el control."
+          },
+          {
+            type: "audit",
+            concept: "Anti-Patrón: Cognitive Overload (Aino Vonge Corry)",
+            prompt: "¿Qué define a «Cognitive Overload» (Anti-Patrón · Aino Vonge Corry) en Augmented Coding Patterns?",
+            options: [
+              "Combinar piezas pequeñas y modulares de conocimiento o reglas en lugar de monolitos difíciles de mantener.",
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente.",
+              "Destilar lo aprendido tras resolver un problema o explorar código en notas, reglas o documentación reutilizable.",
+              "Escribir tests acotados, deterministas y enfocados en comportamientos y bordes concretos sin inflar la suite."
+            ],
+            answer: 1,
+            explanation: "Cognitive Overload (Aino Vonge Corry): Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente."
           }
         ]
       },
       {
-        unit: 4,
-        title: "Unidad 4: Tests como Ancla",
-        subtitle: "Usa pruebas automatizadas e invariantes como red de seguridad",
-        lessons: [
+        id: "u2_ap_2",
+        icon: "🙈",
+        name: "Anti-Patrones II (6-9)",
+        desc: "Distracted Agent, Flying Blind, Obsess Over Rules, Perfect Recall Fallacy — Distracted Agent (Anti-Patrón), Flying Blind (Anti-Patrón), Obsess Over Rules (Anti-Patrón), Perfect Recall Fallacy (Anti-Patrón)",
+        cheatTitle: "Anti-Patrones II (6-9) (4 entradas)",
+        cheatSummary: "Distracted Agent: Dejar que un agente divague tocando archivos o temas fuera de alcance por falta de límites claros y criterio de parada. | Flying Blind: Aceptar o desplegar código generado por IA sin tests, logs, ejecución real ni comprobación objetiva de comportamiento. | Obsess Over Rules: Inflar o perseguir reglas, plantillas y configuraciones rígidas hasta el punto de entorpecer el trabajo real en vez de ayudarlo. | Perfect Recall Fallacy: Suponer que el modelo recuerda o atiende con fidelidad todo lo dicho antes o todo lo que hay en el repositorio.",
+        questions: [
           {
-            id: "u2_l2",
-            icon: "🧪",
-            name: "Tests como Ancla",
-            desc: "Convierte requisitos en verificaciones ejecutables.",
-            cheatTitle: "Test-Anchored Generation (AI-TDD)",
-            cheatSummary: "Define primero los casos borde y tests esperados; la IA genera código mucho más sólido cuando tiene un criterio objetivo de éxito.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: TDD Asistido por IA",
-                prompt: "¿Por qué escribir o acordar los tests antes de pedir la implementación es tan efectivo con LLMs?",
-                options: [
-                  "Porque los LLMs no saben escribir funciones sin tests",
-                  "Porque convierte requisitos ambiguos en verificaciones ejecutables y detecta regresiones al instante",
-                  "Porque elimina la necesidad de revisar el código",
-                  "Porque hace que el código ocupe menos bytes"
-                ],
-                answer: 1,
-                explanation: "Los tests actúan como especificación ejecutable y bucle de retroalimentación objetivo."
-              },
-              {
-                type: "mcq",
-                concept: "Patrón: Edge Cases First",
-                prompt: "Al pedir una función que parsea fechas o precios, ¿qué debes incluir en tu prompt?",
-                options: [
-                  "Solo un ejemplo feliz (happy path)",
-                  "Ejemplos de entrada/salida incluyendo valores nulos, formatos inválidos y límites",
-                  "Únicamente el nombre de la función",
-                  "Una captura de pantalla de otra app"
-                ],
-                answer: 1,
-                explanation: "Los ejemplos con casos borde eliminan ambigüedades sobre cómo debe comportarse la función ante datos sucios."
-              }
-            ]
+            type: "audit",
+            concept: "Anti-Patrón: Distracted Agent (Lada Kesseler)",
+            prompt: "¿Qué define a «Distracted Agent» (Anti-Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Analizar un mismo código o diseño desde distintos ángulos específicos (seguridad, rendimiento, legibilidad, edge cases).",
+              "Dejar que un agente divague tocando archivos o temas fuera de alcance por falta de límites claros y criterio de parada.",
+              "Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente.",
+              "Fijar reglas base claras sobre alcance, estilo, límites y qué no tocar antes de empezar."
+            ],
+            answer: 1,
+            explanation: "Distracted Agent (Lada Kesseler): Dejar que un agente divague tocando archivos o temas fuera de alcance por falta de límites claros y criterio de parada."
           },
           {
-            id: "u4_l2",
-            icon: "🔒",
-            name: "Invariantes y Tests de Caracterización",
-            desc: "Protege lo que nunca debe romperse antes de tocar el código.",
-            cheatTitle: "Characterization Tests & Invariants",
-            cheatSummary: "Antes de modificar código existente sin tests, pide tests que capturen su comportamiento actual y define invariantes que jamás puedan violarse.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Characterization Tests",
-                prompt: "Vas a pedirle a la IA que optimice una función crítica heredada que no tiene pruebas. ¿Cuál es el primer paso seguro?",
-                options: [
-                  "Pedirle que la reescriba desde cero directamente",
-                  "Generar primero tests de caracterización que verifiquen sus salidas actuales ante múltiples entradas y confirmar que pasan",
-                  "Eliminar los casos borde para simplificarla",
-                  "Confiar en que la optimización mantiene la lógica"
-                ],
-                answer: 1,
-                explanation: "Los tests de caracterización congelan el comportamiento actual como línea base antes de permitir cualquier cambio."
-              },
-              {
-                type: "audit",
-                concept: "Auditoría de Tests Generados por IA",
-                prompt: "La IA genera este test para tu función de descuentos. ¿Qué problema grave tiene?",
-                code: "test('calcula descuento', () => {\n  const res = applyDiscount(100, 20);\n  expect(res).toBeDefined();\n});",
-                options: [
-                  "Usa demasiadas variables",
-                  "Es una aserción débil (tautológica/superficial): solo comprueba que no sea undefined, no que valga 80 ni prueba límites",
-                  "El nombre del test está en español",
-                  "No tiene ningún problema"
-                ],
-                answer: 1,
-                explanation: "La IA a veces escribe tests que 'pasan siempre' con aserciones genéricas (`toBeDefined`). Siempre hay que auditar que el test realmente pueda fallar si la lógica está mal."
-              }
-            ]
+            type: "audit",
+            concept: "Anti-Patrón: Flying Blind (Ivett Ördög)",
+            prompt: "¿Qué define a «Flying Blind» (Anti-Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Eliminar salidas verbosas, archivos irrelevantes o ruido del entorno que distraen al modelo o al desarrollador.",
+              "Aceptar o desplegar código generado por IA sin tests, logs, ejecución real ni comprobación objetiva de comportamiento.",
+              "Podar, limpiar y actualizar periódicamente la memoria o reglas persistentes para eliminar información obsoleta o contradictoria.",
+              "Volcar en bruto ideas, dudas y contexto desordenado al inicio y pedir estructurarlo antes de ejecutar."
+            ],
+            answer: 1,
+            explanation: "Flying Blind (Ivett Ördög): Aceptar o desplegar código generado por IA sin tests, logs, ejecución real ni comprobación objetiva de comportamiento."
+          },
+          {
+            type: "audit",
+            concept: "Anti-Patrón: Obsess Over Rules (Gregor Riegler)",
+            prompt: "¿Qué define a «Obsess Over Rules» (Anti-Patrón · Gregor Riegler) en Augmented Coding Patterns?",
+            options: [
+              "Preparar tareas bien acotadas y verificables para ejecutar en lote fuera del horario de máxima atención y revisarlas después.",
+              "Inflar o perseguir reglas, plantillas y configuraciones rígidas hasta el punto de entorpecer el trabajo real en vez de ayudarlo.",
+              "Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado.",
+              "Apoyarse en documentación oficial o especificaciones exactas como fuente de verdad frente a suposiciones."
+            ],
+            answer: 1,
+            explanation: "Obsess Over Rules (Gregor Riegler): Inflar o perseguir reglas, plantillas y configuraciones rígidas hasta el punto de entorpecer el trabajo real en vez de ayudarlo."
+          },
+          {
+            type: "audit",
+            concept: "Anti-Patrón: Perfect Recall Fallacy (Lada Kesseler)",
+            prompt: "¿Qué define a «Perfect Recall Fallacy» (Anti-Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Probar ideas, snippets o hipótesis en un entorno aislado o desechable antes de tocar el código principal.",
+              "Suponer que el modelo recuerda o atiende con fidelidad todo lo dicho antes o todo lo que hay en el repositorio.",
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse.",
+              "Validar primero con el prototipo más ligero y barato posible (boceto, ejemplo, prueba mínima) antes de invertir a fondo."
+            ],
+            answer: 1,
+            explanation: "Perfect Recall Fallacy (Lada Kesseler): Suponer que el modelo recuerda o atiende con fidelidad todo lo dicho antes o todo lo que hay en el repositorio."
           }
         ]
       },
       {
-        unit: 5,
-        title: "Unidad 5: Auditoría, Depuración y Legado",
-        subtitle: "Detecta errores sutiles, aísla fallos y refactoriza sin romper nada",
-        lessons: [
+        id: "u2_ap_3",
+        icon: "🤥",
+        name: "Anti-Patrones III (10-13)",
+        desc: "Silent Misalignment, Sunk Cost, Tell Me a Lie, Unvalidated Leaps — Silent Misalignment (Anti-Patrón), Sunk Cost (Anti-Patrón), Tell Me a Lie (Anti-Patrón), Unvalidated Leaps (Anti-Patrón)",
+        cheatTitle: "Anti-Patrones III (10-13) (4 entradas)",
+        cheatSummary: "Silent Misalignment: Asumir que tú y la IA entendéis lo mismo sobre requisitos, tipos o edge cases cuando en realidad hay interpretaciones distintas. | Sunk Cost: Insistir en rescatar un hilo o enfoque fallido de IA solo por el tiempo o tokens invertidos en lugar de reiniciar limpio. | Tell Me a Lie: Pedir o aceptar confirmaciones tranquilizadoras ('¿verdad que está bien?') que invitan al modelo a asegurar que todo funciona sin probarlo. | Unvalidated Leaps: Dar saltos de diseño o implementación sin validar supuestos intermedios, contratos ni casos límite.",
+        questions: [
           {
-            id: "u3_l1",
-            icon: "🔍",
-            name: "Revisión Crítica",
-            desc: "Detectar código plausible pero sutilmente incorrecto.",
-            cheatTitle: "Skeptical Review & Diff Audit",
-            cheatSummary: "Revisa cada diff línea por línea: busca APIs inventadas, condiciones de carrera, problemas de seguridad y sobreingeniería.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Sesgo de Automatización",
-                prompt: "La IA te entrega una función limpia, bien formateada y con nombres elegantes. ¿Qué debes asumir?",
-                options: [
-                  "Que es correcta porque tiene buen estilo",
-                  "Que es una hipótesis plausible que debe verificarse con lectura crítica y ejecución",
-                  "Que ya cumple con todas las reglas de seguridad",
-                  "Que no necesita pruebas"
-                ],
-                answer: 1,
-                explanation: "Los modelos son excelentes imitando estilo profesional incluso cuando cometen errores lógicos o inventan parámetros."
-              },
-              {
-                type: "mcq",
-                concept: "Patrón: Contra-interrogatorio",
-                prompt: "¿Qué técnica ayuda a descubrir puntos débiles en una solución generada por la IA?",
-                options: [
-                  "Aceptar la primera respuesta siempre",
-                  "Pedirle: 'Enumera 3 posibles fallos, casos borde o riesgos de seguridad en esta implementación'",
-                  "Subir la temperatura del modelo al máximo",
-                  "Borrar los mensajes de error"
-                ],
-                answer: 1,
-                explanation: "Forzar una revisión crítica explícita activa patrones de análisis de fallos que no aparecen en la generación inicial."
-              }
-            ]
+            type: "audit",
+            concept: "Anti-Patrón: Silent Misalignment (Lada Kesseler)",
+            prompt: "¿Qué define a «Silent Misalignment» (Anti-Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Crear instrucciones, plantillas o flujos ligeros y reutilizables sin necesidad de infraestructuras complejas.",
+              "Asumir que tú y la IA entendéis lo mismo sobre requisitos, tipos o edge cases cuando en realidad hay interpretaciones distintas.",
+              "Dividir los cambios en porciones pequeñas y coherentes pensadas para que la revisión humana sea rápida y fiable.",
+              "En sistemas con alto acoplamiento, muchos requisitos o lógica intrincada, la tasa de errores y omisiones del modelo aumenta notablemente."
+            ],
+            answer: 1,
+            explanation: "Silent Misalignment (Lada Kesseler): Asumir que tú y la IA entendéis lo mismo sobre requisitos, tipos o edge cases cuando en realidad hay interpretaciones distintas."
           },
           {
-            id: "u5_l2",
-            icon: "🩺",
-            name: "Depuración Quirúrgica",
-            desc: "Evita la espiral de parches aleatorios cuando algo falla.",
-            cheatTitle: "Hypothesis-Driven Debugging (Stop Guessing)",
-            cheatSummary: "Cuando un fix falla dos veces, detente. Pide hipótesis de causa raíz y logs diagnósticos en lugar de acumular parches a ciegas.",
-            questions: [
-              {
-                type: "order",
-                concept: "Patrón: Bucle Científico de Depuración",
-                prompt: "Ordena los pasos para resolver un bug complejo con ayuda de la IA sin caer en 'whack-a-mole':",
-                items: [
-                  "1. Reproducir el fallo con un caso mínimo",
-                  "2. Formular hipótesis de causa raíz con evidencia",
-                  "3. Instrumentar / verificar la hipótesis antes de parchear",
-                  "4. Aplicar el fix mínimo y añadir test de regresión"
-                ],
-                explanation: "Diagnosticar antes de parchear evita que la IA apile soluciones contradictorias sobre un síntoma mal entendido."
-              },
-              {
-                type: "audit",
-                concept: "Antipatrón: Escopetazo de Parches (Patch Spiral)",
-                prompt: "Audita este diff generado por IA tras fallar una petición fetch:\n\n- añade `try/catch` vacío que silencia el error\n- añade `setTimeout(..., 500)` 'por si no cargó'\n- duplica el estado en dos variables\n\n¿Qué debes hacer?",
-                options: [
-                  "Aceptarlo porque ya no sale el error en consola",
-                  "Rechazar el diff: está ocultando síntomas e introduciendo race conditions en lugar de resolver la causa raíz",
-                  "Aumentar el `setTimeout` a 3000 ms",
-                  "Pedirle que añada otro `try/catch` encima"
-                ],
-                answer: 1,
-                explanation: "Los `setTimeout` arbitrarios y `catch` vacíos son señales clásicas de que el modelo está adivinando en vez de entender el ciclo de vida."
-              }
-            ]
+            type: "audit",
+            concept: "Anti-Patrón: Sunk Cost (Ivett Ördög)",
+            prompt: "¿Qué define a «Sunk Cost» (Anti-Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse.",
+              "Insistir en rescatar un hilo o enfoque fallido de IA solo por el tiempo o tokens invertidos en lugar de reiniciar limpio.",
+              "Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo.",
+              "Trabajar de espaldas al equipo o perder visibilidad compartida al delegar demasiado en sesiones privadas con la IA."
+            ],
+            answer: 1,
+            explanation: "Sunk Cost (Ivett Ördög): Insistir en rescatar un hilo o enfoque fallido de IA solo por el tiempo o tokens invertidos en lugar de reiniciar limpio."
           },
           {
-            id: "u5_l3",
-            icon: "🏗️",
-            name: "Refactorización Controlada",
-            desc: "Limpia código y evita la sobreingeniería generada por IA.",
-            cheatTitle: "Anti-Overengineering & Minimal Diffs",
-            cheatSummary: "Exige cambios mínimos y acotados. Si la IA introduce abstracciones innecesarias, fábricas o dependencias extra, simplifica de inmediato.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Minimal Diffs (Cambios Acotados)",
-                prompt: "Pides corregir un cálculo de IVA en una función y la IA te devuelve 180 líneas refactorizando todo el archivo, renombrando variables y cambiando el formato. ¿Cómo procedes?",
-                options: [
-                  "Lo aceptas porque parece más moderno",
-                  "Descartas el ruido y pides únicamente el cambio mínimo necesario para el cálculo de IVA, manteniendo intacto el resto",
-                  "Borras tus tests antiguos para que no fallen",
-                  "Le pides que refactorice también los demás archivos"
-                ],
-                answer: 1,
-                explanation: "Los diffs grandes mezclan cambios funcionales con cambios cosméticos y disparan el riesgo de introducir regresiones ocultas."
-              },
-              {
-                type: "audit",
-                concept: "Antipatrón: Sobreingeniería Prematura",
-                prompt: "Para leer un archivo JSON de configuración con 3 claves, la IA propone crear `ConfigLoaderFactory`, `AbstractConfigStrategy` y 4 interfaces. ¿Cuál es el diagnóstico?",
-                options: [
-                  "Excelente arquitectura empresarial escalable",
-                  "Sobreingeniería innecesaria: viola YAGNI y añade complejidad cognitiva sin beneficio real",
-                  "Falta añadir un patrón Singleton y Observer",
-                  "Es obligatorio en TypeScript"
-                ],
-                answer: 1,
-                explanation: "Los LLMs tienden a sobreaplicar patrones de diseño clásicos. Tu criterio como humano es mantener la solución tan simple como sea posible."
-              }
-            ]
+            type: "audit",
+            concept: "Anti-Patrón: Tell Me a Lie (Llewellyn Falco)",
+            prompt: "¿Qué define a «Tell Me a Lie» (Anti-Patrón · Llewellyn Falco) en Augmented Coding Patterns?",
+            options: [
+              "Usar nombres, tipos, contratos y conceptos estables del dominio como anclas de significado para el modelo.",
+              "Pedir o aceptar confirmaciones tranquilizadoras ('¿verdad que está bien?') que invitan al modelo a asegurar que todo funciona sin probarlo.",
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura.",
+              "Dar saltos de diseño o implementación sin validar supuestos intermedios, contratos ni casos límite."
+            ],
+            answer: 1,
+            explanation: "Tell Me a Lie (Llewellyn Falco): Pedir o aceptar confirmaciones tranquilizadoras ('¿verdad que está bien?') que invitan al modelo a asegurar que todo funciona sin probarlo."
+          },
+          {
+            type: "audit",
+            concept: "Anti-Patrón: Unvalidated Leaps (Lada Kesseler)",
+            prompt: "¿Qué define a «Unvalidated Leaps» (Anti-Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Mostrar un ejemplo claro o primer paso y pedir que repita o automatice el patrón de forma consistente.",
+              "Dar saltos de diseño o implementación sin validar supuestos intermedios, contratos ni casos límite.",
+              "La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica.",
+              "Pedir a la IA que resuma su comprensión, plan o supuestos antes de actuar para detectar malentendidos a tiempo."
+            ],
+            answer: 1,
+            explanation: "Unvalidated Leaps (Lada Kesseler): Dar saltos de diseño o implementación sin validar supuestos intermedios, contratos ni casos límite."
+          }
+        ]
+      },
+    ]
+  },
+  {
+    unit: 3,
+    title: "Unidad 3: Patrones — Colaboración, Contexto y Planificación (32/64)",
+    subtitle: "Primer bloque de 32 Patterns (8 lecciones)",
+    lessons: [
+      {
+        id: "u3_p_1",
+        icon: "🧭",
+        name: "Patrones 1-8",
+        desc: "Active Partner, Advisor Strategy, AI First Responder, Approved Logs, Approved Scenarios, Background Agent, Borrow Behaviors, Canary in the Code Mine — Active Partner (Patrón), Advisor Strategy (Patrón), AI First Responder (Patrón), Approved Logs (Patrón), Approved Scenarios (Patrón), Background Agent (Patrón), Borrow Behaviors (Patrón), Canary in the Code Mine (Patrón)",
+        cheatTitle: "Patrones 1-8 (8 entradas)",
+        cheatSummary: "Active Partner: Mantener un diálogo activo y crítico con la IA, cuestionando propuestas, pidiendo aclaraciones y guiando cada decisión. | Advisor Strategy: Usar la IA como consejera o revisora técnica para analizar opciones y riesgos antes de escribir código de producción. | AI First Responder: Usar la IA como primer triaje ante errores o dudas para acotar hipótesis rápidas, siempre verificando la causa raíz. | Approved Logs: Basar el diagnóstico en logs reales, trazas y salidas verificadas en lugar de suposiciones o relatos de memoria. | Approved Scenarios: Definir escenarios y criterios de aceptación aprobados explícitamente antes de dar por buena una implementación. | Background Agent: Delegar tareas acotadas y verificables en segundo plano o ramas aisladas para revisar el resultado después. | Borrow Behaviors: Tomar patrones, convenciones o comportamientos ya probados en el código existente para guiar nuevas implementaciones. | Canary in the Code Mine: Introducir una prueba o cambio pequeño y observable como señal temprana de problemas o regresiones.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "Patrón: Active Partner (Lada Kesseler)",
+            prompt: "¿Qué define a «Active Partner» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Validar primero con el prototipo más ligero y barato posible (boceto, ejemplo, prueba mínima) antes de invertir a fondo.",
+              "Mantener un diálogo activo y crítico con la IA, cuestionando propuestas, pidiendo aclaraciones y guiando cada decisión.",
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente.",
+              "Invertir el flujo pidiendo a la IA que te haga preguntas o critique tu plan antes de generar solución."
+            ],
+            answer: 1,
+            explanation: "Active Partner (Lada Kesseler): Mantener un diálogo activo y crítico con la IA, cuestionando propuestas, pidiendo aclaraciones y guiando cada decisión."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Advisor Strategy (Ivett Ördög)",
+            prompt: "¿Qué define a «Advisor Strategy» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Explorar distintas rutas o alternativas cuando el camino no está claro para evitar quedarse ciego en una sola.",
+              "Usar la IA como consejera o revisora técnica para analizar opciones y riesgos antes de escribir código de producción.",
+              "Pedir o aceptar confirmaciones tranquilizadoras ('¿verdad que está bien?') que invitan al modelo a asegurar que todo funciona sin probarlo.",
+              "Convertir cada error, hallazgo o corrección en una mejora continua de prompts, tests, reglas o criterio propio."
+            ],
+            answer: 1,
+            explanation: "Advisor Strategy (Ivett Ördög): Usar la IA como consejera o revisora técnica para analizar opciones y riesgos antes de escribir código de producción."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: AI First Responder (Ivett Ördög)",
+            prompt: "¿Qué define a «AI First Responder» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Reservar para ti las partes críticas o de criterio cuando la IA no es la mejor opción, o dirigir tú la acción concreta.",
+              "Usar la IA como primer triaje ante errores o dudas para acotar hipótesis rápidas, siempre verificando la causa raíz.",
+              "Tomar patrones, convenciones o comportamientos ya probados en el código existente para guiar nuevas implementaciones.",
+              "Señalar con precisión el archivo, función, línea o módulo exacto donde ocurre el problema o el cambio."
+            ],
+            answer: 1,
+            explanation: "AI First Responder (Ivett Ördög): Usar la IA como primer triaje ante errores o dudas para acotar hipótesis rápidas, siempre verificando la causa raíz."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Approved Logs (Ivett Ördög)",
+            prompt: "¿Qué define a «Approved Logs» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "El modelo tiende a complacer o seguir la dirección del prompt incluso cuando la premisa contiene errores o suposiciones falsas.",
+              "Basar el diagnóstico en logs reales, trazas y salidas verificadas en lugar de suposiciones o relatos de memoria.",
+              "Escribir tests acotados, deterministas y enfocados en comportamientos y bordes concretos sin inflar la suite.",
+              "Mostrar un ejemplo claro o primer paso y pedir que repita o automatice el patrón de forma consistente."
+            ],
+            answer: 1,
+            explanation: "Approved Logs (Ivett Ördög): Basar el diagnóstico en logs reales, trazas y salidas verificadas en lugar de suposiciones o relatos de memoria."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Approved Scenarios (Ivett Ördög)",
+            prompt: "¿Qué define a «Approved Scenarios» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura.",
+              "Definir escenarios y criterios de aceptación aprobados explícitamente antes de dar por buena una implementación.",
+              "Destilar lo aprendido tras resolver un problema o explorar código en notas, reglas o documentación reutilizable.",
+              "Un modelo base no actualiza sus pesos de forma continua con tu código ni aprende de tus correcciones fuera de la sesión o reglas explícitas."
+            ],
+            answer: 1,
+            explanation: "Approved Scenarios (Ivett Ördög): Definir escenarios y criterios de aceptación aprobados explícitamente antes de dar por buena una implementación."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Background Agent (Nitsan Avni)",
+            prompt: "¿Qué define a «Background Agent» (Patrón · Nitsan Avni) en Augmented Coding Patterns?",
+            options: [
+              "La cantidad de información que el modelo puede atender en una sesión tiene un límite finito y no todo cabe ni pesa igual.",
+              "Delegar tareas acotadas y verificables en segundo plano o ramas aisladas para revisar el resultado después.",
+              "Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente.",
+              "La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica."
+            ],
+            answer: 1,
+            explanation: "Background Agent (Nitsan Avni): Delegar tareas acotadas y verificables en segundo plano o ramas aisladas para revisar el resultado después."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Borrow Behaviors (Lada Kesseler)",
+            prompt: "¿Qué define a «Borrow Behaviors» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "La misma entrada o prompt puede producir salidas distintas en distintas ejecuciones, exigiendo verificaciones objetivas.",
+              "Tomar patrones, convenciones o comportamientos ya probados en el código existente para guiar nuevas implementaciones.",
+              "Podar, limpiar y actualizar periódicamente la memoria o reglas persistentes para eliminar información obsoleta o contradictoria.",
+              "Suponer que el modelo recuerda o atiende con fidelidad todo lo dicho antes o todo lo que hay en el repositorio."
+            ],
+            answer: 1,
+            explanation: "Borrow Behaviors (Lada Kesseler): Tomar patrones, convenciones o comportamientos ya probados en el código existente para guiar nuevas implementaciones."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Canary in the Code Mine (Ivett Ördög)",
+            prompt: "¿Qué define a «Canary in the Code Mine» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "El asistente —o nosotros mismos— puede aferrarse a un enfoque inicial equivocado en lugar de replantear el problema desde cero.",
+              "Introducir una prueba o cambio pequeño y observable como señal temprana de problemas o regresiones.",
+              "Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado.",
+              "Tomar patrones, convenciones o comportamientos ya probados en el código existente para guiar nuevas implementaciones."
+            ],
+            answer: 1,
+            explanation: "Canary in the Code Mine (Ivett Ördög): Introducir una prueba o cambio pequeño y observable como señal temprana de problemas o regresiones."
           }
         ]
       },
       {
-        unit: 6,
-        title: "Unidad 6: Reglas Persistentes, Agentes y Equipo",
-        subtitle: "Escala Augmented Coding con guardrails, herramientas y trazabilidad",
-        lessons: [
+        id: "u3_p_2",
+        icon: "🪜",
+        name: "Patrones 9-16",
+        desc: "Cast Wide, Chain of Small Steps, Check Alignment, Chunking, Coerce to Interface, Constrained Tests, Context Management, Context Markers — Cast Wide (Patrón), Chain of Small Steps (Patrón), Check Alignment (Patrón), Chunking (Patrón), Coerce to Interface (Patrón), Constrained Tests (Patrón), Context Management (Patrón), Context Markers (Patrón)",
+        cheatTitle: "Patrones 9-16 (8 entradas)",
+        cheatSummary: "Cast Wide: Explorar un abanico amplio de ideas, enfoques o casos límite al inicio antes de converger en una solución. | Chain of Small Steps: Encadenar pasos pequeños, claros y comprobables donde cada salida valida el siguiente paso. | Check Alignment: Pedir a la IA que resuma su comprensión, plan o supuestos antes de actuar para detectar malentendidos a tiempo. | Chunking: Partir un problema o entrada grande en fragmentos manejables para mantener precisión y foco. | Coerce to Interface: Exigir que la salida cumpla una interfaz, tipo, esquema o contrato explícito y verificable. | Constrained Tests: Escribir tests acotados, deterministas y enfocados en comportamientos y bordes concretos sin inflar la suite. | Context Management: Gestionar activamente qué entra, permanece o sale del contexto durante la sesión para evitar ruido y degradación. | Context Markers: Usar marcadores, separadores o etiquetas claras en el contexto para distinguir secciones, estado y objetivos.",
+        questions: [
           {
-            id: "u3_l2",
-            icon: "🛡️",
-            name: "Reglas del Proyecto",
-            desc: "Estándares persistentes para guiar a la IA en todo el repo.",
-            cheatTitle: "Repository Rules & Guardrails",
-            cheatSummary: "Documenta convenciones, arquitectura y prohibiciones en archivos de reglas del proyecto (ej. AGENTS.md / .cursorrules) para evitar repetir instrucciones.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Guardrails Persistentes",
-                prompt: "¿Para qué sirve mantener un archivo de reglas o guía de estilo para la IA dentro del repositorio?",
-                options: [
-                  "Para decorar el repositorio en GitHub",
-                  "Para que cualquier sesión de IA respete automáticamente convenciones, stack y límites del proyecto",
-                  "Para reemplazar el control de versiones Git",
-                  "Para evitar escribir tests"
-                ],
-                answer: 1,
-                explanation: "Las reglas persistentes estandarizan el comportamiento de la IA y reducen la fricción en cada nueva tarea."
-              },
-              {
-                type: "mcq",
-                concept: "Patrón: Reglas Vivas y Concisas",
-                prompt: "¿Qué hace que un archivo `AGENTS.md` o de reglas sea realmente efectivo?",
-                options: [
-                  "Escribir un manual genérico de 2.000 líneas sobre buenas prácticas universales",
-                  "Incluir comandos reales de test/lint, decisiones arquitectónicas específicas del repo y errores recurrentes que debe evitar",
-                  "Copiar el README comercial del producto",
-                  "Actualizarlo una vez al año"
-                ],
-                answer: 1,
-                explanation: "Las reglas útiles son concretas, accionables y evolucionan cada vez que detectas un error recurrente de la IA en tu proyecto."
-              }
-            ]
+            type: "mcq",
+            concept: "Patrón: Cast Wide (Lada Kesseler)",
+            prompt: "¿Qué define a «Cast Wide» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Inducir o forzar la respuesta esperada en el prompt, sesgando al modelo para que valide tu hipótesis en vez de auditarla.",
+              "Explorar un abanico amplio de ideas, enfoques o casos límite al inicio antes de converger en una solución.",
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse.",
+              "Representar arquitecturas, flujos o estados como diagramas en texto (p. ej. Mermaid) fáciles de versionar y revisar."
+            ],
+            answer: 1,
+            explanation: "Cast Wide (Lada Kesseler): Explorar un abanico amplio de ideas, enfoques o casos límite al inicio antes de converger en una solución."
           },
           {
-            id: "u6_l2",
-            icon: "🤖",
-            name: "Límites de Autonomía (Agentes)",
-            desc: "Cuándo dejar ejecutar herramientas y cuándo exigir aprobación.",
-            cheatTitle: "Scoped Autonomy & Checkpoints",
-            cheatSummary: "Concede autonomía a agentes solo dentro de sandboxes con verificación rápida (tests/linter) y exige confirmación humana antes de acciones destructivas o externas.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Patrón: Checkpoints de Control",
-                prompt: "Estás usando un agente con acceso a terminal y edición multi-archivo. ¿Qué operación requiere SIEMPRE confirmación humana explícita?",
-                options: [
-                  "Ejecutar los tests unitarios en local",
-                  "Borrar datos, hacer push forzado, migrar producción o modificar secretos/permisos",
-                  "Formatear un archivo nuevo con Prettier",
-                  "Leer el contenido de `package.json`"
-                ],
-                answer: 1,
-                explanation: "Las acciones irreversibles o con impacto externo deben estar protegidas por puntos de control humanos."
-              },
-              {
-                type: "order",
-                concept: "Patrón: Bucle Agéntico Verificable",
-                prompt: "Ordena cómo estructurar una tarea delegada a un agente de código:",
-                items: [
-                  "1. Acotar alcance (archivos permitidos y criterio de éxito)",
-                  "2. Ejecutar cambios en rama aislada",
-                  "3. Correr linter, tipos y tests automáticamente",
-                  "4. Revisión humana del diff antes de hacer commit/merge"
-                ],
-                explanation: "El aislamiento en rama + verificación automática + revisión humana del diff combina velocidad con seguridad."
-              }
-            ]
+            type: "mcq",
+            concept: "Patrón: Chain of Small Steps (Lada Kesseler)",
+            prompt: "¿Qué define a «Chain of Small Steps» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Dejar que un agente divague tocando archivos o temas fuera de alcance por falta de límites claros y criterio de parada.",
+              "Encadenar pasos pequeños, claros y comprobables donde cada salida valida el siguiente paso.",
+              "Dividir los cambios en porciones pequeñas y coherentes pensadas para que la revisión humana sea rápida y fiable.",
+              "Consolidar un resumen fiado de hallazgos, decisiones y estado actual en puntos clave de una tarea larga."
+            ],
+            answer: 1,
+            explanation: "Chain of Small Steps (Lada Kesseler): Encadenar pasos pequeños, claros y comprobables donde cada salida valida el siguiente paso."
           },
           {
-            id: "u6_l3",
-            icon: "🤝",
-            name: "Trazabilidad y Equipo",
-            desc: "No envíes código que no puedas explicar en una Pull Request.",
-            cheatTitle: "Ownership & Explainability in PRs",
-            cheatSummary: "La autoría del commit es tuya, no del modelo. Documenta el porqué de las decisiones, limpia código muerto y asegúrate de poder defender cada línea.",
-            questions: [
-              {
-                type: "mcq",
-                concept: "Principio: Responsabilidad Profesional (Code Ownership)",
-                prompt: "En una revisión de Pull Request, un compañero pregunta por qué se añadió una dependencia o una lógica compleja. ¿Cuál es la postura correcta de Augmented Coding?",
-                options: [
-                  "Responder 'no sé, lo puso la IA y los tests pasan'",
-                  "Haberlo entendido, simplificado y validado antes de abrir la PR para poder justificar cada decisión",
-                  "Cerrar la PR y culpar al modelo",
-                  "Pedirle a la IA que discuta con tu compañero"
-                ],
-                answer: 1,
-                explanation: "La IA genera borradores; cuando haces commit y abres una PR, asumes la autoría intelectual y técnica completa."
-              },
-              {
-                type: "audit",
-                concept: "Auditoría Final de Pull Request",
-                prompt: "Antes de subir tu rama tras trabajar con IA, notas en el `git diff`: comentarios obvios tipo `// incrementa i en 1`, dos funciones helper sin usar y cambios de formato en archivos que no tocabas. ¿Qué haces?",
-                options: [
-                  "Subirlo así para ahorrar tiempo",
-                  "Hacer una pasada de limpieza en el diff para dejar solo cambios pertinentes, claros y sin ruido",
-                  "Añadir más comentarios generados por IA",
-                  "Hacer squash sin mirar los archivos"
-                ],
-                answer: 1,
-                explanation: "Curar el `git diff` final respeta el tiempo de tu equipo y mantiene el historial del repositorio limpio y legible."
-              }
-            ]
+            type: "mcq",
+            concept: "Patrón: Check Alignment (Lada Kesseler)",
+            prompt: "¿Qué define a «Check Alignment» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Suponer que el modelo recuerda o atiende con fidelidad todo lo dicho antes o todo lo que hay en el repositorio.",
+              "Pedir a la IA que resuma su comprensión, plan o supuestos antes de actuar para detectar malentendidos a tiempo.",
+              "Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo.",
+              "Generar dos o más implementaciones alternativas en paralelo para comparar simplicidad, trade-offs y encaje."
+            ],
+            answer: 1,
+            explanation: "Check Alignment (Lada Kesseler): Pedir a la IA que resuma su comprensión, plan o supuestos antes de actuar para detectar malentendidos a tiempo."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Chunking (Ivett Ördög)",
+            prompt: "¿Qué define a «Chunking» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Pedir o aceptar confirmaciones tranquilizadoras ('¿verdad que está bien?') que invitan al modelo a asegurar que todo funciona sin probarlo.",
+              "Partir un problema o entrada grande en fragmentos manejables para mantener precisión y foco.",
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura.",
+              "Usar nombres, tipos, contratos y conceptos estables del dominio como anclas de significado para el modelo."
+            ],
+            answer: 1,
+            explanation: "Chunking (Ivett Ördög): Partir un problema o entrada grande en fragmentos manejables para mantener precisión y foco."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Coerce to Interface (Nitsan Avni)",
+            prompt: "¿Qué define a «Coerce to Interface» (Patrón · Nitsan Avni) en Augmented Coding Patterns?",
+            options: [
+              "Usar la IA como consejera o revisora técnica para analizar opciones y riesgos antes de escribir código de producción.",
+              "Exigir que la salida cumpla una interfaz, tipo, esquema o contrato explícito y verificable.",
+              "La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica.",
+              "Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo."
+            ],
+            answer: 1,
+            explanation: "Coerce to Interface (Nitsan Avni): Exigir que la salida cumpla una interfaz, tipo, esquema o contrato explícito y verificable."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Constrained Tests (Ivett Ördög)",
+            prompt: "¿Qué define a «Constrained Tests» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Definir escenarios y criterios de aceptación aprobados explícitamente antes de dar por buena una implementación.",
+              "Escribir tests acotados, deterministas y enfocados en comportamientos y bordes concretos sin inflar la suite.",
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente.",
+              "Pedir demasiadas cosas a la vez dispersa la atención del modelo y empeora la calidad de cada parte del resultado."
+            ],
+            answer: 1,
+            explanation: "Constrained Tests (Ivett Ördög): Escribir tests acotados, deterministas y enfocados en comportamientos y bordes concretos sin inflar la suite."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Context Management (Lada Kesseler)",
+            prompt: "¿Qué define a «Context Management» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Introducir una prueba o cambio pequeño y observable como señal temprana de problemas o regresiones.",
+              "Gestionar activamente qué entra, permanece o sale del contexto durante la sesión para evitar ruido y degradación.",
+              "Pedir o aceptar confirmaciones tranquilizadoras ('¿verdad que está bien?') que invitan al modelo a asegurar que todo funciona sin probarlo.",
+              "Dejar que un agente divague tocando archivos o temas fuera de alcance por falta de límites claros y criterio de parada."
+            ],
+            answer: 1,
+            explanation: "Context Management (Lada Kesseler): Gestionar activamente qué entra, permanece o sale del contexto durante la sesión para evitar ruido y degradación."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Context Markers (Lada Kesseler)",
+            prompt: "¿Qué define a «Context Markers» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Pedir a la IA que resuma su comprensión, plan o supuestos antes de actuar para detectar malentendidos a tiempo.",
+              "Usar marcadores, separadores o etiquetas claras en el contexto para distinguir secciones, estado y objetivos.",
+              "Delegar tareas acotadas y verificables en segundo plano o ramas aisladas para revisar el resultado después.",
+              "Basar el diagnóstico en logs reales, trazas y salidas verificadas en lugar de suposiciones o relatos de memoria."
+            ],
+            answer: 1,
+            explanation: "Context Markers (Lada Kesseler): Usar marcadores, separadores o etiquetas claras en el contexto para distinguir secciones, estado y objetivos."
           }
         ]
-      }
-    ];
+      },
+      {
+        id: "u3_p_3",
+        icon: "🧹",
+        name: "Patrones 17-24",
+        desc: "Contextual Prompts, Decision Guards, Diagrams as Code, External Context, Extract Knowledge, Feedback Flip, Feedback Loop, Focused Agent — Contextual Prompts (Patrón), Decision Guards (Patrón), Diagrams as Code (Patrón), External Context (Patrón), Extract Knowledge (Patrón), Feedback Flip (Patrón), Feedback Loop (Patrón), Focused Agent (Patrón)",
+        cheatTitle: "Patrones 17-24 (8 entradas)",
+        cheatSummary: "Contextual Prompts: Formular peticiones ancladas en el estado real del proyecto, restricciones vigentes y archivos concretos. | Decision Guards: Establecer salvaguardas o puntos de control antes de tomar decisiones irreversibles o de alto impacto. | Diagrams as Code: Representar arquitecturas, flujos o estados como diagramas en texto (p. ej. Mermaid) fáciles de versionar y revisar. | External Context: Aportar documentación, especificaciones, errores o datos externos relevantes en vez de confiar en la memoria interna. | Extract Knowledge: Destilar lo aprendido tras resolver un problema o explorar código en notas, reglas o documentación reutilizable. | Feedback Flip: Invertir el flujo pidiendo a la IA que te haga preguntas o critique tu plan antes de generar solución. | Feedback Loop: Cerrar bucles rápidos de generación -> ejecución/test/lint -> corrección para converger con evidencia real. | Focused Agent: Asignar a cada agente o tarea un objetivo único y acotado con herramientas y alcance restringidos.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "Patrón: Contextual Prompts (Ivett Ördög)",
+            prompt: "¿Qué define a «Contextual Prompts» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Escribir tests acotados, deterministas y enfocados en comportamientos y bordes concretos sin inflar la suite.",
+              "Formular peticiones ancladas en el estado real del proyecto, restricciones vigentes y archivos concretos.",
+              "Exigir que la salida cumpla una interfaz, tipo, esquema o contrato explícito y verificable.",
+              "Gestionar activamente qué entra, permanece o sale del contexto durante la sesión para evitar ruido y degradación."
+            ],
+            answer: 1,
+            explanation: "Contextual Prompts (Ivett Ördög): Formular peticiones ancladas en el estado real del proyecto, restricciones vigentes y archivos concretos."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Decision Guards (svetkis)",
+            prompt: "¿Qué define a «Decision Guards» (Patrón · svetkis) en Augmented Coding Patterns?",
+            options: [
+              "Formular peticiones ancladas en el estado real del proyecto, restricciones vigentes y archivos concretos.",
+              "Establecer salvaguardas o puntos de control antes de tomar decisiones irreversibles o de alto impacto.",
+              "Destilar lo aprendido tras resolver un problema o explorar código en notas, reglas o documentación reutilizable.",
+              "Descartar sin apego borradores, código o ramas generadas por IA cuando no encajan o complican más de lo que ayudan."
+            ],
+            answer: 1,
+            explanation: "Decision Guards (svetkis): Establecer salvaguardas o puntos de control antes de tomar decisiones irreversibles o de alto impacto."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Diagrams as Code (Ralf D. Müller)",
+            prompt: "¿Qué define a «Diagrams as Code» (Patrón · Ralf D. Müller) en Augmented Coding Patterns?",
+            options: [
+              "Destilar lo aprendido tras resolver un problema o explorar código en notas, reglas o documentación reutilizable.",
+              "Representar arquitecturas, flujos o estados como diagramas en texto (p. ej. Mermaid) fáciles de versionar y revisar.",
+              "Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente.",
+              "Delegar tareas deterministas (linters, compiladores, tests, scripts, formateo) a herramientas deterministas, no al LLM."
+            ],
+            answer: 1,
+            explanation: "Diagrams as Code (Ralf D. Müller): Representar arquitecturas, flujos o estados como diagramas en texto (p. ej. Mermaid) fáciles de versionar y revisar."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: External Context (Lada Kesseler)",
+            prompt: "¿Qué define a «External Context» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Asignar a cada agente o tarea un objetivo único y acotado con herramientas y alcance restringidos.",
+              "Aportar documentación, especificaciones, errores o datos externos relevantes en vez de confiar en la memoria interna.",
+              "Podar, limpiar y actualizar periódicamente la memoria o reglas persistentes para eliminar información obsoleta o contradictoria.",
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse."
+            ],
+            answer: 1,
+            explanation: "External Context (Lada Kesseler): Aportar documentación, especificaciones, errores o datos externos relevantes en vez de confiar en la memoria interna."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Extract Knowledge (Lada Kesseler)",
+            prompt: "¿Qué define a «Extract Knowledge» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Descartar sin apego borradores, código o ramas generadas por IA cuando no encajan o complican más de lo que ayudan.",
+              "Destilar lo aprendido tras resolver un problema o explorar código en notas, reglas o documentación reutilizable.",
+              "Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado.",
+              "Identificar qué partes del sistema cambian con más frecuencia o concentran más riesgo antes de modificarlas."
+            ],
+            answer: 1,
+            explanation: "Extract Knowledge (Lada Kesseler): Destilar lo aprendido tras resolver un problema o explorar código en notas, reglas o documentación reutilizable."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Feedback Flip (Lada Kesseler)",
+            prompt: "¿Qué define a «Feedback Flip» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Consolidar un resumen fiado de hallazgos, decisiones y estado actual en puntos clave de una tarea larga.",
+              "Invertir el flujo pidiendo a la IA que te haga preguntas o critique tu plan antes de generar solución.",
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse.",
+              "El modelo puede fabricar APIs, métodos, argumentos, rutas o hechos plausibles pero inexistentes si carece de anclaje verificable."
+            ],
+            answer: 1,
+            explanation: "Feedback Flip (Lada Kesseler): Invertir el flujo pidiendo a la IA que te haga preguntas o critique tu plan antes de generar solución."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Feedback Loop (Nitsan Avni)",
+            prompt: "¿Qué define a «Feedback Loop» (Patrón · Nitsan Avni) en Augmented Coding Patterns?",
+            options: [
+              "Convertir cada error, hallazgo o corrección en una mejora continua de prompts, tests, reglas o criterio propio.",
+              "Cerrar bucles rápidos de generación -> ejecución/test/lint -> corrección para converger con evidencia real.",
+              "Dividir los cambios en porciones pequeñas y coherentes pensadas para que la revisión humana sea rápida y fiable.",
+              "Inducir o forzar la respuesta esperada en el prompt, sesgando al modelo para que valide tu hipótesis en vez de auditarla."
+            ],
+            answer: 1,
+            explanation: "Feedback Loop (Nitsan Avni): Cerrar bucles rápidos de generación -> ejecución/test/lint -> corrección para converger con evidencia real."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Focused Agent (Lada Kesseler)",
+            prompt: "¿Qué define a «Focused Agent» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Volcar en bruto ideas, dudas y contexto desordenado al inicio y pedir estructurarlo antes de ejecutar.",
+              "Asignar a cada agente o tarea un objetivo único y acotado con herramientas y alcance restringidos.",
+              "Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo.",
+              "Mantener un diálogo activo y crítico con la IA, cuestionando propuestas, pidiendo aclaraciones y guiando cada decisión."
+            ],
+            answer: 1,
+            explanation: "Focused Agent (Lada Kesseler): Asignar a cada agente o tarea un objetivo único y acotado con herramientas y alcance restringidos."
+          }
+        ]
+      },
+      {
+        id: "u3_p_4",
+        icon: "📌",
+        name: "Patrones 25-32",
+        desc: "Ground Rules, Habit Hooks, Happy to Delete, Hooks, JIT Docs, Knowledge Checkpoint, Knowledge Composition, Knowledge Document — Ground Rules (Patrón), Habit Hooks (Patrón), Happy to Delete (Patrón), Hooks (Patrón), JIT Docs (Patrón), Knowledge Checkpoint (Patrón), Knowledge Composition (Patrón), Knowledge Document (Patrón)",
+        cheatTitle: "Patrones 25-32 (8 entradas)",
+        cheatSummary: "Ground Rules: Fijar reglas base claras sobre alcance, estilo, límites y qué no tocar antes de empezar. | Habit Hooks: Apoyarse en hábitos o disparadores recurrentes (antes de commit, tras un bug, al abrir sesión) para aplicar buenas prácticas. | Happy to Delete: Descartar sin apego borradores, código o ramas generadas por IA cuando no encajan o complican más de lo que ayudan. | Hooks: Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente. | JIT Docs: Consultar o generar documentación justo a tiempo cuando se necesita para la tarea actual, sin sobrecargar de antemano. | Knowledge Checkpoint: Consolidar un resumen fiado de hallazgos, decisiones y estado actual en puntos clave de una tarea larga. | Knowledge Composition: Combinar piezas pequeñas y modulares de conocimiento o reglas en lugar de monolitos difíciles de mantener. | Knowledge Document: Mantener un documento vivo de referencia del proyecto con decisiones, convenciones y trampas conocidas.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "Patrón: Ground Rules (Lada Kesseler)",
+            prompt: "¿Qué define a «Ground Rules» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Coordinar múltiples pasos, sub-tareas o agentes con un plan central y puntos de validación claros.",
+              "Fijar reglas base claras sobre alcance, estilo, límites y qué no tocar antes de empezar.",
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura.",
+              "Partir un problema o entrada grande en fragmentos manejables para mantener precisión y foco."
+            ],
+            answer: 1,
+            explanation: "Ground Rules (Lada Kesseler): Fijar reglas base claras sobre alcance, estilo, límites y qué no tocar antes de empezar."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Habit Hooks (Ivett Ördög)",
+            prompt: "¿Qué define a «Habit Hooks» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado.",
+              "Apoyarse en hábitos o disparadores recurrentes (antes de commit, tras un bug, al abrir sesión) para aplicar buenas prácticas.",
+              "La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica.",
+              "Cerrar bucles rápidos de generación -> ejecución/test/lint -> corrección para converger con evidencia real."
+            ],
+            answer: 1,
+            explanation: "Habit Hooks (Ivett Ördög): Apoyarse en hábitos o disparadores recurrentes (antes de commit, tras un bug, al abrir sesión) para aplicar buenas prácticas."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Happy to Delete (Ivett Ördög)",
+            prompt: "¿Qué define a «Happy to Delete» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Combinar distintos modelos o herramientas según sus fortalezas en razonamiento, edición rápida, revisión o contexto.",
+              "Descartar sin apego borradores, código o ramas generadas por IA cuando no encajan o complican más de lo que ayudan.",
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente.",
+              "Podar, limpiar y actualizar periódicamente la memoria o reglas persistentes para eliminar información obsoleta o contradictoria."
+            ],
+            answer: 1,
+            explanation: "Happy to Delete (Ivett Ördög): Descartar sin apego borradores, código o ramas generadas por IA cuando no encajan o complican más de lo que ayudan."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Hooks (Lada Kesseler)",
+            prompt: "¿Qué define a «Hooks» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Mejorar una solución en iteraciones cortas y críticas evaluando qué falla o sobra en cada ronda.",
+              "Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente.",
+              "Pedir o aceptar confirmaciones tranquilizadoras ('¿verdad que está bien?') que invitan al modelo a asegurar que todo funciona sin probarlo.",
+              "Crear instrucciones, plantillas o flujos ligeros y reutilizables sin necesidad de infraestructuras complejas."
+            ],
+            answer: 1,
+            explanation: "Hooks (Lada Kesseler): Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: JIT Docs (Nitsan Avni)",
+            prompt: "¿Qué define a «JIT Docs» (Patrón · Nitsan Avni) en Augmented Coding Patterns?",
+            options: [
+              "Dar feedback estructurado y claro sobre lo que funciona y lo que hay que ajustar en cada iteración.",
+              "Consultar o generar documentación justo a tiempo cuando se necesita para la tarea actual, sin sobrecargar de antemano.",
+              "Delegar tareas acotadas y verificables en segundo plano o ramas aisladas para revisar el resultado después.",
+              "Dedicar el razonamiento más capaz a planificar y diseñar, y ejecutar pasos acotados con modelos más ligeros o rápidos."
+            ],
+            answer: 1,
+            explanation: "JIT Docs (Nitsan Avni): Consultar o generar documentación justo a tiempo cuando se necesita para la tarea actual, sin sobrecargar de antemano."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Knowledge Checkpoint (Lada Kesseler)",
+            prompt: "¿Qué define a «Knowledge Checkpoint» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Trabajar sobre un artefacto común visible y editable (especificación, plan, código) como referencia compartida.",
+              "Consolidar un resumen fiado de hallazgos, decisiones y estado actual en puntos clave de una tarea larga.",
+              "Exigir que la salida cumpla una interfaz, tipo, esquema o contrato explícito y verificable.",
+              "A medida que crece o se contamina la ventana de contexto con información irrelevante o contradictoria, baja la precisión de las respuestas."
+            ],
+            answer: 1,
+            explanation: "Knowledge Checkpoint (Lada Kesseler): Consolidar un resumen fiado de hallazgos, decisiones y estado actual en puntos clave de una tarea larga."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Knowledge Composition (Lada Kesseler)",
+            prompt: "¿Qué define a «Knowledge Composition» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Dedicar el razonamiento más capaz a planificar y diseñar, y ejecutar pasos acotados con modelos más ligeros o rápidos.",
+              "Combinar piezas pequeñas y modulares de conocimiento o reglas en lugar de monolitos difíciles de mantener.",
+              "Aportar documentación, especificaciones, errores o datos externos relevantes en vez de confiar en la memoria interna.",
+              "El asistente —o nosotros mismos— puede aferrarse a un enfoque inicial equivocado en lugar de replantear el problema desde cero."
+            ],
+            answer: 1,
+            explanation: "Knowledge Composition (Lada Kesseler): Combinar piezas pequeñas y modulares de conocimiento o reglas en lugar de monolitos difíciles de mantener."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Knowledge Document (Lada Kesseler)",
+            prompt: "¿Qué define a «Knowledge Document» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Identificar qué partes del sistema cambian con más frecuencia o concentran más riesgo antes de modificarlas.",
+              "Mantener un documento vivo de referencia del proyecto con decisiones, convenciones y trampas conocidas.",
+              "Descartar sin apego borradores, código o ramas generadas por IA cuando no encajan o complican más de lo que ayudan.",
+              "Insistir en rescatar un hilo o enfoque fallido de IA solo por el tiempo o tokens invertidos en lugar de reiniciar limpio."
+            ],
+            answer: 1,
+            explanation: "Knowledge Document (Lada Kesseler): Mantener un documento vivo de referencia del proyecto con decisiones, convenciones y trampas conocidas."
+          }
+        ]
+      },
+    ]
+  },
+  {
+    unit: 4,
+    title: "Unidad 4: Patrones — Calidad, Agentes y Ejecución (32/64)",
+    subtitle: "Segundo bloque de 32 Patterns (8 lecciones)",
+    lessons: [
+      {
+        id: "u4_p_1",
+        icon: "🔁",
+        name: "Patrones 33-40",
+        desc: "Learning Loop, Lenses, Memory Grooming, Mind Dump, Noise Cancellation, Offload Deterministic, Orchestrator, Overnight Batch — Learning Loop (Patrón), Lenses (Patrón), Memory Grooming (Patrón), Mind Dump (Patrón), Noise Cancellation (Patrón), Offload Deterministic (Patrón), Orchestrator (Patrón), Overnight Batch (Patrón)",
+        cheatTitle: "Patrones 33-40 (8 entradas)",
+        cheatSummary: "Learning Loop: Convertir cada error, hallazgo o corrección en una mejora continua de prompts, tests, reglas o criterio propio. | Lenses: Analizar un mismo código o diseño desde distintos ángulos específicos (seguridad, rendimiento, legibilidad, edge cases). | Memory Grooming: Podar, limpiar y actualizar periódicamente la memoria o reglas persistentes para eliminar información obsoleta o contradictoria. | Mind Dump: Volcar en bruto ideas, dudas y contexto desordenado al inicio y pedir estructurarlo antes de ejecutar. | Noise Cancellation: Eliminar salidas verbosas, archivos irrelevantes o ruido del entorno que distraen al modelo o al desarrollador. | Offload Deterministic: Delegar tareas deterministas (linters, compiladores, tests, scripts, formateo) a herramientas deterministas, no al LLM. | Orchestrator: Coordinar múltiples pasos, sub-tareas o agentes con un plan central y puntos de validación claros. | Overnight Batch: Preparar tareas bien acotadas y verificables para ejecutar en lote fuera del horario de máxima atención y revisarlas después.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "Patrón: Learning Loop (Ivett Ördög)",
+            prompt: "¿Qué define a «Learning Loop» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo.",
+              "Convertir cada error, hallazgo o corrección en una mejora continua de prompts, tests, reglas o criterio propio.",
+              "Podar, limpiar y actualizar periódicamente la memoria o reglas persistentes para eliminar información obsoleta o contradictoria.",
+              "Explorar un abanico amplio de ideas, enfoques o casos límite al inicio antes de converger en una solución."
+            ],
+            answer: 1,
+            explanation: "Learning Loop (Ivett Ördög): Convertir cada error, hallazgo o corrección en una mejora continua de prompts, tests, reglas o criterio propio."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Lenses (Lada Kesseler)",
+            prompt: "¿Qué define a «Lenses» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Un modelo base no actualiza sus pesos de forma continua con tu código ni aprende de tus correcciones fuera de la sesión o reglas explícitas.",
+              "Analizar un mismo código o diseño desde distintos ángulos específicos (seguridad, rendimiento, legibilidad, edge cases).",
+              "Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado.",
+              "Aportar documentación, especificaciones, errores o datos externos relevantes en vez de confiar en la memoria interna."
+            ],
+            answer: 1,
+            explanation: "Lenses (Lada Kesseler): Analizar un mismo código o diseño desde distintos ángulos específicos (seguridad, rendimiento, legibilidad, edge cases)."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Memory Grooming (svetkis)",
+            prompt: "¿Qué define a «Memory Grooming» (Patrón · svetkis) en Augmented Coding Patterns?",
+            options: [
+              "En sistemas con alto acoplamiento, muchos requisitos o lógica intrincada, la tasa de errores y omisiones del modelo aumenta notablemente.",
+              "Podar, limpiar y actualizar periódicamente la memoria o reglas persistentes para eliminar información obsoleta o contradictoria.",
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse.",
+              "Combinar piezas pequeñas y modulares de conocimiento o reglas en lugar de monolitos difíciles de mantener."
+            ],
+            answer: 1,
+            explanation: "Memory Grooming (svetkis): Podar, limpiar y actualizar periódicamente la memoria o reglas persistentes para eliminar información obsoleta o contradictoria."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Mind Dump (Nitsan Avni)",
+            prompt: "¿Qué define a «Mind Dump» (Patrón · Nitsan Avni) en Augmented Coding Patterns?",
+            options: [
+              "El ritmo acelerado de modelos, herramientas, reglas y flujos de trabajo exige criterio continuo para no perseguir modas sin valor real.",
+              "Volcar en bruto ideas, dudas y contexto desordenado al inicio y pedir estructurarlo antes de ejecutar.",
+              "Dividir los cambios en porciones pequeñas y coherentes pensadas para que la revisión humana sea rápida y fiable.",
+              "Probar ideas, snippets o hipótesis en un entorno aislado o desechable antes de tocar el código principal."
+            ],
+            answer: 1,
+            explanation: "Mind Dump (Nitsan Avni): Volcar en bruto ideas, dudas y contexto desordenado al inicio y pedir estructurarlo antes de ejecutar."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Noise Cancellation (Lada Kesseler)",
+            prompt: "¿Qué define a «Noise Cancellation» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Ejemplos malos, código defectuoso, bugs o hilos fallidos previos pueden filtrarse y contaminar las siguientes generaciones.",
+              "Eliminar salidas verbosas, archivos irrelevantes o ruido del entorno que distraen al modelo o al desarrollador.",
+              "Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo.",
+              "Trabajar sobre un artefacto común visible y editable (especificación, plan, código) como referencia compartida."
+            ],
+            answer: 1,
+            explanation: "Noise Cancellation (Lada Kesseler): Eliminar salidas verbosas, archivos irrelevantes o ruido del entorno que distraen al modelo o al desarrollador."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Offload Deterministic (Lada Kesseler)",
+            prompt: "¿Qué define a «Offload Deterministic» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "El modelo puede ignorar o pasar por alto restricciones importantes enterradas en prompts largos o con mucho ruido.",
+              "Delegar tareas deterministas (linters, compiladores, tests, scripts, formateo) a herramientas deterministas, no al LLM.",
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura.",
+              "Los modelos ocultan su razonamiento interno y transformaciones intermedias, dificultando auditar por qué eligieron una solución."
+            ],
+            answer: 1,
+            explanation: "Offload Deterministic (Lada Kesseler): Delegar tareas deterministas (linters, compiladores, tests, scripts, formateo) a herramientas deterministas, no al LLM."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Orchestrator (Nitsan Avni)",
+            prompt: "¿Qué define a «Orchestrator» (Patrón · Nitsan Avni) en Augmented Coding Patterns?",
+            options: [
+              "Acumular código inflado, genérico, frágil o mal entendido generado en masa que degrada la mantenibilidad del repositorio.",
+              "Coordinar múltiples pasos, sub-tareas o agentes con un plan central y puntos de validación claros.",
+              "La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica.",
+              "La misma entrada o prompt puede producir salidas distintas en distintas ejecuciones, exigiendo verificaciones objetivas."
+            ],
+            answer: 1,
+            explanation: "Orchestrator (Nitsan Avni): Coordinar múltiples pasos, sub-tareas o agentes con un plan central y puntos de validación claros."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Overnight Batch (Ivett Ördög)",
+            prompt: "¿Qué define a «Overnight Batch» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente.",
+              "Preparar tareas bien acotadas y verificables para ejecutar en lote fuera del horario de máxima atención y revisarlas después.",
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente.",
+              "Inflar o perseguir reglas, plantillas y configuraciones rígidas hasta el punto de entorpecer el trabajo real en vez de ayudarlo."
+            ],
+            answer: 1,
+            explanation: "Overnight Batch (Ivett Ördög): Preparar tareas bien acotadas y verificables para ejecutar en lote fuera del horario de máxima atención y revisarlas después."
+          }
+        ]
+      },
+      {
+        id: "u4_p_2",
+        icon: "🧪",
+        name: "Patrones 41-48",
+        desc: "Parallel Implementations, Phased Delivery, Playgrounds, Point the Target, Polyglot AI, Poor Person's Skill, Reference Docs, Refinement Loop — Parallel Implementations (Patrón), Phased Delivery (Patrón), Playgrounds (Patrón), Point the Target (Patrón), Polyglot AI (Patrón), Poor Person's Skill (Patrón), Reference Docs (Patrón), Refinement Loop (Patrón)",
+        cheatTitle: "Patrones 41-48 (8 entradas)",
+        cheatSummary: "Parallel Implementations: Generar dos o más implementaciones alternativas en paralelo para comparar simplicidad, trade-offs y encaje. | Phased Delivery: Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado. | Playgrounds: Probar ideas, snippets o hipótesis en un entorno aislado o desechable antes de tocar el código principal. | Point the Target: Señalar con precisión el archivo, función, línea o módulo exacto donde ocurre el problema o el cambio. | Polyglot AI: Combinar distintos modelos o herramientas según sus fortalezas en razonamiento, edición rápida, revisión o contexto. | Poor Person's Skill: Crear instrucciones, plantillas o flujos ligeros y reutilizables sin necesidad de infraestructuras complejas. | Reference Docs: Apoyarse en documentación oficial o especificaciones exactas como fuente de verdad frente a suposiciones. | Refinement Loop: Mejorar una solución en iteraciones cortas y críticas evaluando qué falla o sobra en cada ronda.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "Patrón: Parallel Implementations (Lada Kesseler)",
+            prompt: "¿Qué define a «Parallel Implementations» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Inflar o perseguir reglas, plantillas y configuraciones rígidas hasta el punto de entorpecer el trabajo real en vez de ayudarlo.",
+              "Generar dos o más implementaciones alternativas en paralelo para comparar simplicidad, trade-offs y encaje.",
+              "Pedir o aceptar confirmaciones tranquilizadoras ('¿verdad que está bien?') que invitan al modelo a asegurar que todo funciona sin probarlo.",
+              "Delegar tareas acotadas y verificables en segundo plano o ramas aisladas para revisar el resultado después."
+            ],
+            answer: 1,
+            explanation: "Parallel Implementations (Lada Kesseler): Generar dos o más implementaciones alternativas en paralelo para comparar simplicidad, trade-offs y encaje."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Phased Delivery (Ivett Ördög)",
+            prompt: "¿Qué define a «Phased Delivery» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Insistir en rescatar un hilo o enfoque fallido de IA solo por el tiempo o tokens invertidos en lugar de reiniciar limpio.",
+              "Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado.",
+              "Delegar tareas acotadas y verificables en segundo plano o ramas aisladas para revisar el resultado después.",
+              "Formular peticiones ancladas en el estado real del proyecto, restricciones vigentes y archivos concretos."
+            ],
+            answer: 1,
+            explanation: "Phased Delivery (Ivett Ördög): Entregar la solución en fases incrementales y funcionales en lugar de esperar a tenerlo todo terminado."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Playgrounds (Lada Kesseler)",
+            prompt: "¿Qué define a «Playgrounds» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Mantener un diálogo activo y crítico con la IA, cuestionando propuestas, pidiendo aclaraciones y guiando cada decisión.",
+              "Probar ideas, snippets o hipótesis en un entorno aislado o desechable antes de tocar el código principal.",
+              "Exigir que la salida cumpla una interfaz, tipo, esquema o contrato explícito y verificable.",
+              "Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente."
+            ],
+            answer: 1,
+            explanation: "Playgrounds (Lada Kesseler): Probar ideas, snippets o hipótesis en un entorno aislado o desechable antes de tocar el código principal."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Point the Target (Juan Michelini)",
+            prompt: "¿Qué define a «Point the Target» (Patrón · Juan Michelini) en Augmented Coding Patterns?",
+            options: [
+              "Basar el diagnóstico en logs reales, trazas y salidas verificadas en lugar de suposiciones o relatos de memoria.",
+              "Señalar con precisión el archivo, función, línea o módulo exacto donde ocurre el problema o el cambio.",
+              "Aportar documentación, especificaciones, errores o datos externos relevantes en vez de confiar en la memoria interna.",
+              "Coordinar múltiples pasos, sub-tareas o agentes con un plan central y puntos de validación claros."
+            ],
+            answer: 1,
+            explanation: "Point the Target (Juan Michelini): Señalar con precisión el archivo, función, línea o módulo exacto donde ocurre el problema o el cambio."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Polyglot AI (Lada Kesseler)",
+            prompt: "¿Qué define a «Polyglot AI» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Tomar patrones, convenciones o comportamientos ya probados en el código existente para guiar nuevas implementaciones.",
+              "Combinar distintos modelos o herramientas según sus fortalezas en razonamiento, edición rápida, revisión o contexto.",
+              "Descartar sin apego borradores, código o ramas generadas por IA cuando no encajan o complican más de lo que ayudan.",
+              "Dar feedback estructurado y claro sobre lo que funciona y lo que hay que ajustar en cada iteración."
+            ],
+            answer: 1,
+            explanation: "Polyglot AI (Lada Kesseler): Combinar distintos modelos o herramientas según sus fortalezas en razonamiento, edición rápida, revisión o contexto."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Poor Person's Skill (Gregor Riegler)",
+            prompt: "¿Qué define a «Poor Person's Skill» (Patrón · Gregor Riegler) en Augmented Coding Patterns?",
+            options: [
+              "Encadenar pasos pequeños, claros y comprobables donde cada salida valida el siguiente paso.",
+              "Crear instrucciones, plantillas o flujos ligeros y reutilizables sin necesidad de infraestructuras complejas.",
+              "Analizar un mismo código o diseño desde distintos ángulos específicos (seguridad, rendimiento, legibilidad, edge cases).",
+              "Trabajar con artefactos basados en texto plano (Markdown, código, JSON, diffs) que el modelo lee y edita con precisión."
+            ],
+            answer: 1,
+            explanation: "Poor Person's Skill (Gregor Riegler): Crear instrucciones, plantillas o flujos ligeros y reutilizables sin necesidad de infraestructuras complejas."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Reference Docs (Lada Kesseler)",
+            prompt: "¿Qué define a «Reference Docs» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Exigir que la salida cumpla una interfaz, tipo, esquema o contrato explícito y verificable.",
+              "Apoyarse en documentación oficial o especificaciones exactas como fuente de verdad frente a suposiciones.",
+              "Generar dos o más implementaciones alternativas en paralelo para comparar simplicidad, trade-offs y encaje.",
+              "La cantidad de información que el modelo puede atender en una sesión tiene un límite finito y no todo cabe ni pesa igual."
+            ],
+            answer: 1,
+            explanation: "Reference Docs (Lada Kesseler): Apoyarse en documentación oficial o especificaciones exactas como fuente de verdad frente a suposiciones."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Refinement Loop (Lada Kesseler)",
+            prompt: "¿Qué define a «Refinement Loop» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Usar marcadores, separadores o etiquetas claras en el contexto para distinguir secciones, estado y objetivos.",
+              "Mejorar una solución en iteraciones cortas y críticas evaluando qué falla o sobra en cada ronda.",
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse.",
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente."
+            ],
+            answer: 1,
+            explanation: "Refinement Loop (Lada Kesseler): Mejorar una solución en iteraciones cortas y críticas evaluando qué falla o sobra en cada ronda."
+          }
+        ]
+      },
+      {
+        id: "u4_p_3",
+        icon: "🔍",
+        name: "Patrones 49-56",
+        desc: "Reminders, Reverse Direction, ROSE Feedback, Semantic Anchors, Semantic Zoom, Shared Canvas, Show the Agent, Let it Repeat/Automate, Slice for Review — Reminders (Patrón), Reverse Direction (Patrón), ROSE Feedback (Patrón), Semantic Anchors (Patrón), Semantic Zoom (Patrón), Shared Canvas (Patrón), Show the Agent, Let it Repeat/Automate (Patrón), Slice for Review (Patrón)",
+        cheatTitle: "Patrones 49-56 (8 entradas)",
+        cheatSummary: "Reminders: Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse. | Reverse Direction: Partir del resultado esperado, test o salida deseada hacia atrás para construir o verificar la lógica. | ROSE Feedback: Dar feedback estructurado y claro sobre lo que funciona y lo que hay que ajustar en cada iteración. | Semantic Anchors: Usar nombres, tipos, contratos y conceptos estables del dominio como anclas de significado para el modelo. | Semantic Zoom: Alternar entre vista panorámica (arquitectura/módulos) y detalle fino (función/diff) según lo que requiera el paso. | Shared Canvas: Trabajar sobre un artefacto común visible y editable (especificación, plan, código) como referencia compartida. | Show the Agent, Let it Repeat/Automate: Mostrar un ejemplo claro o primer paso y pedir que repita o automatice el patrón de forma consistente. | Slice for Review: Dividir los cambios en porciones pequeñas y coherentes pensadas para que la revisión humana sea rápida y fiable.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "Patrón: Reminders (Lada Kesseler)",
+            prompt: "¿Qué define a «Reminders» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Representar arquitecturas, flujos o estados como diagramas en texto (p. ej. Mermaid) fáciles de versionar y revisar.",
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse.",
+              "Dividir los cambios en porciones pequeñas y coherentes pensadas para que la revisión humana sea rápida y fiable.",
+              "Usar la IA como primer triaje ante errores o dudas para acotar hipótesis rápidas, siempre verificando la causa raíz."
+            ],
+            answer: 1,
+            explanation: "Reminders (Lada Kesseler): Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Reverse Direction (Lada Kesseler)",
+            prompt: "¿Qué define a «Reverse Direction» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Invertir el flujo pidiendo a la IA que te haga preguntas o critique tu plan antes de generar solución.",
+              "Partir del resultado esperado, test o salida deseada hacia atrás para construir o verificar la lógica.",
+              "Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo.",
+              "Escribir tests acotados, deterministas y enfocados en comportamientos y bordes concretos sin inflar la suite."
+            ],
+            answer: 1,
+            explanation: "Reverse Direction (Lada Kesseler): Partir del resultado esperado, test o salida deseada hacia atrás para construir o verificar la lógica."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: ROSE Feedback (Ivett Ördög)",
+            prompt: "¿Qué define a «ROSE Feedback» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Fijar reglas base claras sobre alcance, estilo, límites y qué no tocar antes de empezar.",
+              "Dar feedback estructurado y claro sobre lo que funciona y lo que hay que ajustar en cada iteración.",
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura.",
+              "Fijar reglas base claras sobre alcance, estilo, límites y qué no tocar antes de empezar."
+            ],
+            answer: 1,
+            explanation: "ROSE Feedback (Ivett Ördög): Dar feedback estructurado y claro sobre lo que funciona y lo que hay que ajustar en cada iteración."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Semantic Anchors (Ralf D. Müller)",
+            prompt: "¿Qué define a «Semantic Anchors» (Patrón · Ralf D. Müller) en Augmented Coding Patterns?",
+            options: [
+              "Automatizar comprobaciones o acciones en momentos clave del ciclo de desarrollo para reforzar calidad de forma consistente.",
+              "Usar nombres, tipos, contratos y conceptos estables del dominio como anclas de significado para el modelo.",
+              "La IA ejecuta literalmente lo que pides aunque sea subóptimo o inseguro, salvo que le des marco, criterios y revisión crítica.",
+              "Volcar en bruto ideas, dudas y contexto desordenado al inicio y pedir estructurarlo antes de ejecutar."
+            ],
+            answer: 1,
+            explanation: "Semantic Anchors (Ralf D. Müller): Usar nombres, tipos, contratos y conceptos estables del dominio como anclas de significado para el modelo."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Semantic Zoom (Lada Kesseler)",
+            prompt: "¿Qué define a «Semantic Zoom» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Combinar piezas pequeñas y modulares de conocimiento o reglas en lugar de monolitos difíciles de mantener.",
+              "Alternar entre vista panorámica (arquitectura/módulos) y detalle fino (función/diff) según lo que requiera el paso.",
+              "Saturar tu propia capacidad mental revisando diffs gigantes, demasiadas sugerencias o cambios no acotados simultáneamente.",
+              "Apoyarse en documentación oficial o especificaciones exactas como fuente de verdad frente a suposiciones."
+            ],
+            answer: 1,
+            explanation: "Semantic Zoom (Lada Kesseler): Alternar entre vista panorámica (arquitectura/módulos) y detalle fino (función/diff) según lo que requiera el paso."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Shared Canvas (Lada Kesseler)",
+            prompt: "¿Qué define a «Shared Canvas» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Analizar un mismo código o diseño desde distintos ángulos específicos (seguridad, rendimiento, legibilidad, edge cases).",
+              "Trabajar sobre un artefacto común visible y editable (especificación, plan, código) como referencia compartida.",
+              "Pedir o aceptar confirmaciones tranquilizadoras ('¿verdad que está bien?') que invitan al modelo a asegurar que todo funciona sin probarlo.",
+              "Pedir explicaciones claras, en lenguaje directo y al nivel adecuado para comprender realmente lo generado."
+            ],
+            answer: 1,
+            explanation: "Shared Canvas (Lada Kesseler): Trabajar sobre un artefacto común visible y editable (especificación, plan, código) como referencia compartida."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Show the Agent, Let it Repeat/Automate (Ivett Ördög)",
+            prompt: "¿Qué define a «Show the Agent, Let it Repeat/Automate» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Eliminar salidas verbosas, archivos irrelevantes o ruido del entorno que distraen al modelo o al desarrollador.",
+              "Mostrar un ejemplo claro o primer paso y pedir que repita o automatice el patrón de forma consistente.",
+              "Delegar tareas acotadas y verificables en segundo plano o ramas aisladas para revisar el resultado después.",
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura."
+            ],
+            answer: 1,
+            explanation: "Show the Agent, Let it Repeat/Automate (Ivett Ördög): Mostrar un ejemplo claro o primer paso y pedir que repita o automatice el patrón de forma consistente."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Slice for Review (Ivett Ördög)",
+            prompt: "¿Qué define a «Slice for Review» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Preparar tareas bien acotadas y verificables para ejecutar en lote fuera del horario de máxima atención y revisarlas después.",
+              "Dividir los cambios en porciones pequeñas y coherentes pensadas para que la revisión humana sea rápida y fiable.",
+              "Exigir que la salida cumpla una interfaz, tipo, esquema o contrato explícito y verificable.",
+              "Acumular código inflado, genérico, frágil o mal entendido generado en masa que degrada la mantenibilidad del repositorio."
+            ],
+            answer: 1,
+            explanation: "Slice for Review (Ivett Ördög): Dividir los cambios en porciones pequeñas y coherentes pensadas para que la revisión humana sea rápida y fiable."
+          }
+        ]
+      },
+      {
+        id: "u4_p_4",
+        icon: "🤖",
+        name: "Patrones 57-64",
+        desc: "Smart Plan, Cheap Execution, Softest Prototype, Speak to Me, Surface Change Attractors, Take All Paths, Text Native, Yak Shave Delegation, You Do It — Smart Plan, Cheap Execution (Patrón), Softest Prototype (Patrón), Speak to Me (Patrón), Surface Change Attractors (Patrón), Take All Paths (Patrón), Text Native (Patrón), Yak Shave Delegation (Patrón), You Do It (Patrón)",
+        cheatTitle: "Patrones 57-64 (8 entradas)",
+        cheatSummary: "Smart Plan, Cheap Execution: Dedicar el razonamiento más capaz a planificar y diseñar, y ejecutar pasos acotados con modelos más ligeros o rápidos. | Softest Prototype: Validar primero con el prototipo más ligero y barato posible (boceto, ejemplo, prueba mínima) antes de invertir a fondo. | Speak to Me: Pedir explicaciones claras, en lenguaje directo y al nivel adecuado para comprender realmente lo generado. | Surface Change Attractors: Identificar qué partes del sistema cambian con más frecuencia o concentran más riesgo antes de modificarlas. | Take All Paths: Explorar distintas rutas o alternativas cuando el camino no está claro para evitar quedarse ciego en una sola. | Text Native: Trabajar con artefactos basados en texto plano (Markdown, código, JSON, diffs) que el modelo lee y edita con precisión. | Yak Shave Delegation: Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo. | You Do It: Reservar para ti las partes críticas o de criterio cuando la IA no es la mejor opción, o dirigir tú la acción concreta.",
+        questions: [
+          {
+            type: "mcq",
+            concept: "Patrón: Smart Plan, Cheap Execution (Ivett Ördög)",
+            prompt: "¿Qué define a «Smart Plan, Cheap Execution» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Probar ideas, snippets o hipótesis en un entorno aislado o desechable antes de tocar el código principal.",
+              "Dedicar el razonamiento más capaz a planificar y diseñar, y ejecutar pasos acotados con modelos más ligeros o rápidos.",
+              "Aportar documentación, especificaciones, errores o datos externos relevantes en vez de confiar en la memoria interna.",
+              "Dar saltos de diseño o implementación sin validar supuestos intermedios, contratos ni casos límite."
+            ],
+            answer: 1,
+            explanation: "Smart Plan, Cheap Execution (Ivett Ördög): Dedicar el razonamiento más capaz a planificar y diseñar, y ejecutar pasos acotados con modelos más ligeros o rápidos."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Softest Prototype (Lada Kesseler)",
+            prompt: "¿Qué define a «Softest Prototype» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Crear instrucciones, plantillas o flujos ligeros y reutilizables sin necesidad de infraestructuras complejas.",
+              "Validar primero con el prototipo más ligero y barato posible (boceto, ejemplo, prueba mínima) antes de invertir a fondo.",
+              "Descartar sin apego borradores, código o ramas generadas por IA cuando no encajan o complican más de lo que ayudan.",
+              "Pedir a la IA que resuma su comprensión, plan o supuestos antes de actuar para detectar malentendidos a tiempo."
+            ],
+            answer: 1,
+            explanation: "Softest Prototype (Lada Kesseler): Validar primero con el prototipo más ligero y barato posible (boceto, ejemplo, prueba mínima) antes de invertir a fondo."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Speak to Me (Ivett Ördög)",
+            prompt: "¿Qué define a «Speak to Me» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Recordar explícitamente restricciones críticas o criterios clave en el momento en que van a aplicarse.",
+              "Pedir explicaciones claras, en lenguaje directo y al nivel adecuado para comprender realmente lo generado.",
+              "Analizar un mismo código o diseño desde distintos ángulos específicos (seguridad, rendimiento, legibilidad, edge cases).",
+              "Invertir el flujo pidiendo a la IA que te haga preguntas o critique tu plan antes de generar solución."
+            ],
+            answer: 1,
+            explanation: "Speak to Me (Ivett Ördög): Pedir explicaciones claras, en lenguaje directo y al nivel adecuado para comprender realmente lo generado."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Surface Change Attractors (Ivett Ördög)",
+            prompt: "¿Qué define a «Surface Change Attractors» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Usar nombres, tipos, contratos y conceptos estables del dominio como anclas de significado para el modelo.",
+              "Identificar qué partes del sistema cambian con más frecuencia o concentran más riesgo antes de modificarlas.",
+              "Generar dos o más implementaciones alternativas en paralelo para comparar simplicidad, trade-offs y encaje.",
+              "Convertir cada error, hallazgo o corrección en una mejora continua de prompts, tests, reglas o criterio propio."
+            ],
+            answer: 1,
+            explanation: "Surface Change Attractors (Ivett Ördög): Identificar qué partes del sistema cambian con más frecuencia o concentran más riesgo antes de modificarlas."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Take All Paths (Lada Kesseler)",
+            prompt: "¿Qué define a «Take All Paths» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Mostrar un ejemplo claro o primer paso y pedir que repita o automatice el patrón de forma consistente.",
+              "Explorar distintas rutas o alternativas cuando el camino no está claro para evitar quedarse ciego en una sola.",
+              "Mejorar una solución en iteraciones cortas y críticas evaluando qué falla o sobra en cada ronda.",
+              "Señalar con precisión el archivo, función, línea o módulo exacto donde ocurre el problema o el cambio."
+            ],
+            answer: 1,
+            explanation: "Take All Paths (Lada Kesseler): Explorar distintas rutas o alternativas cuando el camino no está claro para evitar quedarse ciego en una sola."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Text Native (Lada Kesseler)",
+            prompt: "¿Qué define a «Text Native» (Patrón · Lada Kesseler) en Augmented Coding Patterns?",
+            options: [
+              "Validar primero con el prototipo más ligero y barato posible (boceto, ejemplo, prueba mínima) antes de invertir a fondo.",
+              "Trabajar con artefactos basados en texto plano (Markdown, código, JSON, diffs) que el modelo lee y edita con precisión.",
+              "Mostrar un ejemplo claro o primer paso y pedir que repita o automatice el patrón de forma consistente.",
+              "Mostrar un ejemplo claro o primer paso y pedir que repita o automatice el patrón de forma consistente."
+            ],
+            answer: 1,
+            explanation: "Text Native (Lada Kesseler): Trabajar con artefactos basados en texto plano (Markdown, código, JSON, diffs) que el modelo lee y edita con precisión."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: Yak Shave Delegation (Ivett Ördög)",
+            prompt: "¿Qué define a «Yak Shave Delegation» (Patrón · Ivett Ördög) en Augmented Coding Patterns?",
+            options: [
+              "Explorar distintas rutas o alternativas cuando el camino no está claro para evitar quedarse ciego en una sola.",
+              "Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo.",
+              "Trabajar con artefactos basados en texto plano (Markdown, código, JSON, diffs) que el modelo lee y edita con precisión.",
+              "El modelo tiende a complacer o seguir la dirección del prompt incluso cuando la premisa contiene errores o suposiciones falsas."
+            ],
+            answer: 1,
+            explanation: "Yak Shave Delegation (Ivett Ördög): Delegar tareas periféricas o preparatorias necesarias para desbloquear el objetivo principal sin perder el hilo."
+          },
+          {
+            type: "mcq",
+            concept: "Patrón: You Do It (Gregor Riegler)",
+            prompt: "¿Qué define a «You Do It» (Patrón · Gregor Riegler) en Augmented Coding Patterns?",
+            options: [
+              "Los modelos ocultan su razonamiento interno y transformaciones intermedias, dificultando auditar por qué eligieron una solución.",
+              "Reservar para ti las partes críticas o de criterio cuando la IA no es la mejor opción, o dirigir tú la acción concreta.",
+              "El asistente genera explicaciones largas, código superfluo o relleno que diluye la señal y consume contexto y tiempo de lectura.",
+              "El modelo puede ignorar o pasar por alto restricciones importantes enterradas en prompts largos o con mucho ruido."
+            ],
+            answer: 1,
+            explanation: "You Do It (Gregor Riegler): Reservar para ti las partes críticas o de criterio cuando la IA no es la mejor opción, o dirigir tú la acción concreta."
+          }
+        ]
+      },
+    ]
+  },
+];
 
     const DEFAULT_STATE = {
       xp: 0,
