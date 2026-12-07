@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AugmentLingo — Aprende Augmented Coding</title>
+  <style>
+    :root {
+      --bg: #131f24;
+      --surface: #1b2a32;
+      --surface-hover: #223540;
+      --border: #2f4552;
+      --text: #f1f7fb;
+      --text-muted: #9cb3c2;
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --blue: #1cb0f6;
+      --blue-dark: #1480b3;
+      --red: #ff4b4b;
+      --red-dark: #d33131;
+      --yellow: #ffc800;
+      --yellow-dark: #d4a600;
+      --purple: #ce82ff;
+      --radius: 16px;
+      --font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(19, 31, 36, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .brand span.badge {
+      background: rgba(88, 204, 2, 0.15);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    .stat-streak { color: var(--yellow); }
+    .stat-xp { color: var(--blue); }
+    .stat-hearts { color: var(--red); }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .icon-btn:hover { background: var(--surface-hover); }
+    .icon-btn:active { transform: translateY(2px); }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: rgba(28, 176, 246, 0.12);
+    }
+
+    /* Learning Path */
+    .unit-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .unit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .unit-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .unit-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .unit-progress {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green);
+      background: rgba(88, 204, 2, 0.12);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .lesson-node {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-bottom-width: 5px;
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lesson-node:hover:not(.locked) {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .lesson-node:active:not(.locked) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .lesson-node.completed {
+      border-color: var(--green-dark);
+      background: rgba(88, 204, 2, 0.08);
+    }
+
+    .lesson-node.locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.4rem;
+    }
+
+    .lesson-status {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .lesson-node.completed .lesson-status {
+      background: var(--green);
+      color: #0d1a00;
+    }
+
+    .lesson-node.available .lesson-status {
+      background: var(--blue);
+      color: #041e2b;
+    }
+
+    .lesson-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .lesson-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Quiz / Lesson View */
+    .quiz-container {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .quiz-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .close-quiz {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .concept-box {
+      background: rgba(28, 176, 246, 0.1);
+      border-left: 4px solid var(--blue);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: #d7eefb;
+    }
+
+    .concept-box strong {
+      color: var(--blue);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .question-type-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--purple);
+      background: rgba(206, 130, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .code-snippet {
+      background: #0d161a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: 'Fira Code', Consolas, monospace;
+      font-size: 0.86rem;
+      color: #a9dc76;
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-card {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.12s;
+    }
+
+    .option-card:hover {
+      background: var(--surface-hover);
+    }
+
+    .option-card.selected {
+      border-color: var(--blue);
+      background: rgba(28, 176, 246, 0.15);
+      color: #fff;
+    }
+
+    .option-card.correct {
+      border-color: var(--green);
+      background: rgba(88, 204, 2, 0.2);
+    }
+
+    .option-card.wrong {
+      border-color: var(--red);
+      background: rgba(255, 75, 75, 0.2);
+    }
+
+    .option-key {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* Ordering Exercise */
+    .order-pool, .order-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px dashed var(--border);
+      background: var(--bg);
+      margin-bottom: 14px;
+    }
+
+    .order-slots {
+      border-style: solid;
+      border-color: var(--blue-dark);
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip:hover { border-color: var(--blue); }
+
+    /* Feedback Banner */
+    .feedback-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      display: none;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background: rgba(88, 204, 2, 0.16);
+      border: 2px solid var(--green);
+    }
+
+    .feedback-box.wrong {
+      display: block;
+      background: rgba(255, 75, 75, 0.16);
+      border: 2px solid var(--red);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .feedback-box.correct .feedback-title { color: var(--green); }
+    .feedback-box.wrong .feedback-title { color: var(--red); }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      border-bottom: 4px solid var(--green-dark);
+      background: var(--green);
+      color: #0c1a00;
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .primary-btn:disabled {
+      background: var(--border);
+      border-bottom-color: #1f2e37;
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .primary-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .primary-btn.danger {
+      background: var(--red);
+      border-bottom-color: var(--red-dark);
+      color: #fff;
+    }
+
+    /* Cheat Sheet */
+    .cheat-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .cheat-card h3 {
+      color: var(--blue);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .cheat-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .cheat-locked {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+    }
+
+    .modal-card h2 { margin-bottom: 12px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+    .secondary-btn {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover { border-color: var(--blue); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="showView('home')">
+        <span>🦉 AugmentLingo</span>
+        <span class="badge">AI Coding</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill stat-streak" title="Racha diaria">🔥 <span id="stat-streak">0</span></div>
+        <div class="stat-pill stat-xp" title="Experiencia total">⚡ <span id="stat-xp">0</span> XP</div>
+        <div class="stat-pill stat-hearts" title="Vidas disponibles">❤️ <span id="stat-hearts">5</span></div>
+        <button class="icon-btn" onclick="openSettings()" title="Ajustes y respaldo">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home View -->
+    <div id="view-home">
+      <div class="nav-tabs">
+        <button class="tab-btn active" id="tab-path" onclick="switchTab('path')">🗺️ Ruta de Aprendizaje</button>
+        <button class="tab-btn" id="tab-cheat" onclick="switchTab('cheat')">📘 Cheat Sheet</button>
+      </div>
+
+      <div id="panel-path"></div>
+      <div id="panel-cheat" class="hidden"></div>
+    </div>
+
+    <!-- Lesson Quiz View -->
+    <div id="view-quiz" class="hidden">
+      <div class="quiz-container">
+        <div class="quiz-top-bar">
+          <button class="close-quiz" onclick="exitQuiz()" title="Salir de la lección">✕</button>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress"></div>
+          </div>
+        </div>
+
+        <div id="quiz-body"></div>
+
+        <div id="feedback-box" class="feedback-box">
+          <div class="feedback-title" id="feedback-title"></div>
+          <div id="feedback-text"></div>
+        </div>
+
+        <button id="quiz-action-btn" class="primary-btn" onclick="handleQuizAction()" disabled>Comprobar</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>⚙️ Ajustes y Progreso</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        Tu avance se guarda automáticamente en este navegador. Exporta tu progreso en JSON si quieres sincronizarlo con otro dispositivo.
+      </p>
+      <div class="modal-actions">
+        <button class="secondary-btn" onclick="refillHearts()">❤️ Recargar 5 vidas gratis</button>
+        <button class="secondary-btn" onclick="exportProgress()">⬇️ Exportar progreso (JSON)</button>
+        <button class="secondary-btn" onclick="triggerImport()">⬆️ Importar progreso (JSON)</button>
+        <input type="file" id="import-file" accept=".json" class="hidden" onchange="importProgress(event)" />
+        <button class="secondary-btn" style="color: var(--red); border-color: var(--red-dark);" onclick="resetProgress()">🗑️ Reiniciar todo el progreso</button>
+        <button class="primary-btn" onclick="closeSettings()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CURRICULUM = [
+      {
+        unit: 1,
+        title: "Unidad 1: Mentalidad y Contexto",
+        subtitle: "Cómo pensar y preparar el terreno antes de pedir código a la IA",
+        lessons: [
+          {
+            id: "u1_l1",
+            icon: "🧭",
+            name: "El Rol del Piloto",
+            desc: "Tú diriges la arquitectura; la IA acelera la ejecución.",
+            cheatTitle: "Human-in-the-Loop & Dirección Activa",
+            cheatSummary: "Nunca delegues la responsabilidad arquitectónica. Define restricciones, invariantes y criterios de aceptación antes de generar código.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Principio: Tú eres el arquitecto, la IA es el copiloto",
+                prompt: "¿Cuál es el mayor riesgo de pedir 'hazme toda la app de golpe' sin especificaciones?",
+                options: [
+                  "Que la IA tarde 5 segundos más en responder",
+                  "Acumular deuda técnica opaca que no entiendes ni puedes depurar",
+                  "Que el código use demasiados comentarios",
+                  "Que no funcione en navegadores modernos"
+                ],
+                answer: 1,
+                explanation: "Cuando delegas bloques gigantes sin control, pierdes el modelo mental del sistema y cualquier bug se vuelve muy costoso de diagnosticar."
+              },
+              {
+                type: "order",
+                concept: "Patrón: Flujo de trabajo iterativo",
+                prompt: "Ordena la secuencia recomendada de Augmented Coding para construir una funcionalidad:",
+                items: [
+                  "1. Definir objetivo y restricciones",
+                  "2. Diseñar interfaz / contrato",
+                  "3. Generar implementación acotada",
+                  "4. Verificar con tests y revisión"
+                ],
+                explanation: "Primero acotas el problema y el contrato; luego generas en pasos pequeños y verificas cada incremento."
+              }
+            ]
+          },
+          {
+            id: "u1_l2",
+            icon: "🎯",
+            name: "Curación de Contexto",
+            desc: "Menos ruido y más señal en la ventana de contexto.",
+            cheatTitle: "Context Curation (Curación de Contexto)",
+            cheatSummary: "Proporciona archivos relevantes, tipos, contratos y ejemplos reales del repo; evita pegar logs irrelevantes o conversaciones eternas.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Context Window Hygiene",
+                prompt: "Estás depurando un error en un módulo de pagos. ¿Qué contexto mejora más la precisión de la IA?",
+                options: [
+                  "Pegar los 40 archivos del proyecto completo por si acaso",
+                  "Compartir solo el archivo afectado, sus tipos/interfaces, el test que falla y el stack trace",
+                  "Decirle 'no funciona, arréglalo' sin código",
+                  "Seguir en un chat con 120 mensajes previos de otros temas"
+                ],
+                answer: 1,
+                explanation: "El contexto focalizado maximiza la atención del modelo en las dependencias reales y evita alucinaciones."
+              },
+              {
+                type: "mcq",
+                concept: "Patrón: Fresh Context (Reinicio de Sesión)",
+                prompt: "¿Cuándo conviene abrir una conversación nueva con la IA?",
+                options: [
+                  "Nunca, es mejor tener un único chat histórico",
+                  "Cuando cambias de tarea o el hilo ya acumuló varios intentos fallidos que confunden al modelo",
+                  "Cada vez que escribes una línea de código",
+                  "Solo cuando se acaba la batería"
+                ],
+                answer: 1,
+                explanation: "Los intentos fallidos previos actúan como ruido en el contexto y sesgan las siguientes respuestas."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 2,
+        title: "Unidad 2: Especificación y Pasos Pequeños",
+        subtitle: "Divide problemas complejos y usa ejemplos concretos",
+        lessons: [
+          {
+            id: "u2_l1",
+            icon: "🍰",
+            name: "Baby Steps & Slicing",
+            desc: "Incrementos verificables en lugar de saltos al vacío.",
+            cheatTitle: "Vertical Slicing & Baby Steps",
+            cheatSummary: "Divide cada tarea en pasos pequeños que puedan compilarse y probarse de forma independiente en minutos.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Pasos Incrementales",
+                prompt: "Tienes que crear un sistema de filtros, ordenación y exportación CSV para una tabla. ¿Cómo lo abordas con IA?",
+                options: [
+                  "Pides las tres funcionalidades juntas en un solo prompt",
+                  "Implementas y validas primero el filtro, luego la ordenación y finalmente la exportación CSV",
+                  "Pides primero los estilos CSS antes de saber qué datos hay",
+                  "Dejas que la IA invente el esquema de base de datos"
+                ],
+                answer: 1,
+                explanation: "Los pasos pequeños reducen el área de error y permiten detectar malentendidos de inmediato."
+              },
+              {
+                type: "order",
+                concept: "Patrón: Plan before Code",
+                prompt: "Ordena cómo pedir una refactorización compleja a la IA:",
+                items: [
+                  "Pedir diagnóstico del código actual",
+                  "Acordar un plan paso a paso sin código aún",
+                  "Ejecutar el paso 1 del plan",
+                  "Validar que los tests siguen en verde"
+                ],
+                explanation: "Separar la fase de planificación de la fase de ejecución evita cambios destructivos."
+              }
+            ]
+          },
+          {
+            id: "u2_l2",
+            icon: "🧪",
+            name: "Tests como Ancla",
+            desc: "Usa pruebas automatizadas como red de seguridad.",
+            cheatTitle: "Test-Anchored Generation",
+            cheatSummary: "Define primero los casos borde y tests esperados; la IA genera código mucho más sólido cuando tiene un criterio objetivo de éxito.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: TDD Asistido por IA",
+                prompt: "¿Por qué escribir o acordar los tests antes de pedir la implementación es tan efectivo con LLMs?",
+                options: [
+                  "Porque los LLMs no saben escribir funciones sin tests",
+                  "Porque convierte requisitos ambiguos en verificaciones ejecutables y detecta regresiones al instante",
+                  "Porque elimina la necesidad de revisar el código",
+                  "Porque hace que el código ocupe menos bytes"
+                ],
+                answer: 1,
+                explanation: "Los tests actúan como especificación ejecutable y bucle de retroalimentación objetivo."
+              },
+              {
+                type: "mcq",
+                concept: "Patrón: Edge Cases First",
+                prompt: "Al pedir una función que parsea fechas o precios, ¿qué debes incluir en tu prompt?",
+                options: [
+                  "Solo un ejemplo feliz (happy path)",
+                  "Ejemplos de entrada/salida incluyendo valores nulos, formatos inválidos y límites",
+                  "Únicamente el nombre de la función",
+                  "Una captura de pantalla de otra app"
+                ],
+                answer: 1,
+                explanation: "Los ejemplos con casos borde eliminan ambigüedades sobre cómo debe comportarse la función ante datos sucios."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 3,
+        title: "Unidad 3: Verificación y Control de Calidad",
+        subtitle: "Evita la complacencia y audita lo que la IA produce",
+        lessons: [
+          {
+            id: "u3_l1",
+            icon: "🔍",
+            name: "Revisión Crítica",
+            desc: "Detectar código plausible pero sutilmente incorrecto.",
+            cheatTitle: "Skeptical Review & Diff Audit",
+            cheatSummary: "Revisa cada diff línea por línea: busca APIs inventadas, condiciones de carrera, problemas de seguridad y sobreingeniería.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Sesgo de Automatización",
+                prompt: "La IA te entrega una función limpia, bien formateada y con nombres elegantes. ¿Qué debes asumir?",
+                options: [
+                  "Que es correcta porque tiene buen estilo",
+                  "Que es una hipótesis plausible que debe verificarse con lectura crítica y ejecución",
+                  "Que ya cumple con todas las reglas de seguridad",
+                  "Que no necesita pruebas"
+                ],
+                answer: 1,
+                explanation: "Los modelos son excelentes imitando estilo profesional incluso cuando cometen errores lógicos o inventan parámetros."
+              },
+              {
+                type: "mcq",
+                concept: "Patrón: Contra-interrogatorio",
+                prompt: "¿Qué técnica ayuda a descubrir puntos débiles en una solución generada por la IA?",
+                options: [
+                  "Aceptar la primera respuesta siempre",
+                  "Pedirle: 'Enumera 3 posibles fallos, casos borde o riesgos de seguridad en esta implementación'",
+                  "Subir la temperatura del modelo al máximo",
+                  "Borrar los mensajes de error"
+                ],
+                answer: 1,
+                explanation: "Forzar una revisión crítica explícita activa patrones de análisis de fallos que no aparecen en la generación inicial."
+              }
+            ]
+          },
+          {
+            id: "u3_l2",
+            icon: "🛡️",
+            name: "Reglas del Proyecto",
+            desc: "Estándares persistentes para guiar a la IA en todo el repo.",
+            cheatTitle: "Repository Rules & Guardrails",
+            cheatSummary: "Documenta convenciones, arquitectura y prohibiciones en archivos de reglas del proyecto (ej. AGENTS.md / .cursorrules) para evitar repetir instrucciones.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Guardrails Persistentes",
+                prompt: "¿Para qué sirve mantener un archivo de reglas o guía de estilo para la IA dentro del repositorio?",
+                options: [
+                  "Para decorar el repositorio en GitHub",
+                  "Para que cualquier sesión de IA respete automáticamente convenciones, stack y límites del proyecto",
+                  "Para reemplazar el control de versiones Git",
+                  "Para evitar escribir tests"
+                ],
+                answer: 1,
+                explanation: "Las reglas persistentes estandarizan el comportamiento de la IA y reducen la fricción en cada nueva tarea."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      xp: 0,
+      hearts: 5,
+      streak: 1,
+      lastActiveDate: new Date().toISOString().slice(0, 10),
+      completedLessons: []
+    };
+
+    let state = loadState();
+    let currentLesson = null;
+    let currentQuestionIdx = 0;
+    let selectedOption = null;
+    let orderedSelection = [];
+    let awaitingNext = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("augmentlingo_state_v1");
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_STATE, ...parsed };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem("augmentlingo_state_v1", JSON.stringify(state));
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      document.getElementById("stat-streak").textContent = state.streak;
+      document.getElementById("stat-xp").textContent = state.xp;
+      document.getElementById("stat-hearts").textContent = state.hearts;
+    }
+
+    function showView(viewName) {
+      document.getElementById("view-home").classList.toggle("hidden", viewName !== "home");
+      document.getElementById("view-quiz").classList.toggle("hidden", viewName !== "quiz");
+      if (viewName === "home") {
+        renderPath();
+        renderCheatSheet();
+      }
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tab-path").classList.toggle("active", tab === "path");
+      document.getElementById("tab-cheat").classList.toggle("active", tab === "cheat");
+      document.getElementById("panel-path").classList.toggle("hidden", tab !== "path");
+      document.getElementById("panel-cheat").classList.toggle("hidden", tab !== "cheat");
+    }
+
+    function getAllLessonsFlat() {
+      return CURRICULUM.flatMap(u => u.lessons);
+    }
+
+    function isLessonUnlocked(lessonId) {
+      const flat = getAllLessonsFlat();
+      const idx = flat.findIndex(l => l.id === lessonId);
+      if (idx <= 0) return true;
+      return state.completedLessons.includes(flat[idx - 1].id) || state.completedLessons.includes(lessonId);
+    }
+
+    function renderPath() {
+      const container = document.getElementById("panel-path");
+      container.innerHTML = "";
+
+      CURRICULUM.forEach(unit => {
+        const completedCount = unit.lessons.filter(l => state.completedLessons.includes(l.id)).length;
+        const card = document.createElement("div");
+        card.className = "unit-card";
+
+        card.innerHTML = `
+          <div class="unit-header">
+            <div>
+              <div class="unit-title">${unit.title}</div>
+              <div class="unit-sub">${unit.subtitle}</div>
+            </div>
+            <div class="unit-progress">${completedCount}/${unit.lessons.length} completadas</div>
+          </div>
+          <div class="lessons-grid"></div>
+        `;
+
+        const grid = card.querySelector(".lessons-grid");
+        unit.lessons.forEach(lesson => {
+          const completed = state.completedLessons.includes(lesson.id);
+          const unlocked = isLessonUnlocked(lesson.id);
+          const statusClass = completed ? "completed" : (unlocked ? "available" : "locked");
+          const statusLabel = completed ? "Completada" : (unlocked ? "Empezar" : "Bloqueada");
+
+          const node = document.createElement("div");
+          node.className = `lesson-node ${statusClass}`;
+          node.innerHTML = `
+            <div class="lesson-top">
+              <span>${unlocked ? lesson.icon : "🔒"}</span>
+              <span class="lesson-status">${statusLabel}</span>
+            </div>
+            <div>
+              <div class="lesson-name">${lesson.name}</div>
+              <div class="lesson-desc">${lesson.desc}</div>
+            </div>
+          `;
+
+          if (unlocked) {
+            node.onclick = () => startLesson(lesson);
+          }
+          grid.appendChild(node);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderCheatSheet() {
+      const container = document.getElementById("panel-cheat");
+      const allLessons = getAllLessonsFlat();
+      const unlockedLessons = allLessons.filter(l => state.completedLessons.includes(l.id));
+
+      if (unlockedLessons.length === 0) {
+        container.innerHTML = `
+          <div class="cheat-locked">
+            <h3>📘 Tu Cheat Sheet está vacío</h3>
+            <p style="margin-top:8px;">Completa tu primera lección en la Ruta de Aprendizaje para desbloquear tarjetas de referencia rápida.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = unlockedLessons.map(l => `
+        <div class="cheat-card">
+          <h3>${l.icon} ${l.cheatTitle}</h3>
+          <p>${l.cheatSummary}</p>
+        </div>
+      `).join("");
+    }
+
+    function startLesson(lesson) {
+      if (state.hearts <= 0) {
+        alert("No te quedan vidas ❤️. Recárgalas gratis desde el menú de ajustes (⚙️).");
+        return;
+      }
+      currentLesson = lesson;
+      currentQuestionIdx = 0;
+      showView("quiz");
+      renderQuestion();
+    }
+
+    function exitQuiz() {
+      currentLesson = null;
+      showView("home");
+    }
+
+    function renderQuestion() {
+      const q = currentLesson.questions[currentQuestionIdx];
+      const total = currentLesson.questions.length;
+      document.getElementById("quiz-progress").style.width = `${(currentQuestionIdx / total) * 100}%`;
+
+      selectedOption = null;
+      orderedSelection = [];
+      awaitingNext = false;
+
+      const feedback = document.getElementById("feedback-box");
+      feedback.className = "feedback-box";
+      feedback.style.display = "none";
+
+      const actionBtn = document.getElementById("quiz-action-btn");
+      actionBtn.textContent = "Comprobar";
+      actionBtn.className = "primary-btn";
+      actionBtn.disabled = true;
+
+      const body = document.getElementById("quiz-body");
+      let html = `
+        <div class="concept-box">
+          <strong>Concepto Clave</strong>
+          ${q.concept}
+        </div>
+        <div class="question-type-badge">${q.type === "order" ? "Ordena los pasos" : "Selección múltiple"}</div>
+        <div class="question-text">${q.prompt}</div>
+      `;
+
+      if (q.code) {
+        html += `<pre class="code-snippet">${q.code}</pre>`;
+      }
+
+      if (q.type === "mcq") {
+        html += `<div class="options-list" id="options-list"></div>`;
+      } else if (q.type === "order") {
+        html += `
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">Tu secuencia ordenada (haz clic para quitar):</div>
+          <div class="order-slots" id="order-slots"></div>
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">Piezas disponibles (haz clic para añadir):</div>
+          <div class="order-pool" id="order-pool"></div>
+        `;
+      }
+
+      body.innerHTML = html;
+
+      if (q.type === "mcq") {
+        const list = document.getElementById("options-list");
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((opt, idx) => {
+          const card = document.createElement("div");
+          card.className = "option-card";
+          card.innerHTML = `<span class="option-key">${letters[idx]}</span><span>${opt}</span>`;
+          card.onclick = () => selectMcqOption(idx);
+          list.appendChild(card);
+        });
+      } else if (q.type === "order") {
+        const shuffled = [...q.items].sort(() => Math.random() - 0.5);
+        renderOrderChips(shuffled);
+      }
+    }
+
+    function selectMcqOption(idx) {
+      if (awaitingNext) return;
+      selectedOption = idx;
+      document.querySelectorAll(".option-card").forEach((el, i) => {
+        el.classList.toggle("selected", i === idx);
+      });
+      document.getElementById("quiz-action-btn").disabled = false;
+    }
+
+    function renderOrderChips(poolItems) {
+      const q = currentLesson.questions[currentQuestionIdx];
+      const slotsEl = document.getElementById("order-slots");
+      const poolEl = document.getElementById("order-pool");
+
+      slotsEl.innerHTML = "";
+      poolEl.innerHTML = "";
+
+      orderedSelection.forEach((item, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.textContent = item;
+        chip.onclick = () => {
+          if (awaitingNext) return;
+          orderedSelection.splice(idx, 1);
+          const remaining = q.items.filter(x => !orderedSelection.includes(x));
+          renderOrderChips(remaining);
+        };
+        slotsEl.appendChild(chip);
+      });
+
+      poolItems.forEach(item => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.textContent = item;
+        chip.onclick = () => {
+          if (awaitingNext) return;
+          orderedSelection.push(item);
+          const remaining = q.items.filter(x => !orderedSelection.includes(x));
+          renderOrderChips(remaining);
+        };
+        poolEl.appendChild(chip);
+      });
+
+      document.getElementById("quiz-action-btn").disabled = orderedSelection.length !== q.items.length;
+    }
+
+    function handleQuizAction() {
+      if (!awaitingNext) {
+        checkAnswer();
+      } else {
+        nextQuestion();
+      }
+    }
+
+    function checkAnswer() {
+      const q = currentLesson.questions[currentQuestionIdx];
+      let isCorrect = false;
+
+      if (q.type === "mcq") {
+        isCorrect = selectedOption === q.answer;
+        document.querySelectorAll(".option-card").forEach((el, idx) => {
+          if (idx === q.answer) el.classList.add("correct");
+          else if (idx === selectedOption && !isCorrect) el.classList.add("wrong");
+        });
+      } else if (q.type === "order") {
+        isCorrect = orderedSelection.every((val, idx) => val === q.items[idx]);
+      }
+
+      const feedback = document.getElementById("feedback-box");
+      const title = document.getElementById("feedback-title");
+      const text = document.getElementById("feedback-text");
+      const actionBtn = document.getElementById("quiz-action-btn");
+
+      feedback.style.display = "block";
+      if (isCorrect) {
+        feedback.className = "feedback-box correct";
+        title.textContent = "✅ ¡Correcto!";
+        state.xp += 15;
+      } else {
+        feedback.className = "feedback-box wrong";
+        title.textContent = "❌ Revisa el principio";
+        state.hearts = Math.max(0, state.hearts - 1);
+        actionBtn.classList.add("danger");
+      }
+
+      text.textContent = q.explanation;
+      saveState();
+
+      awaitingNext = true;
+      actionBtn.textContent = currentQuestionIdx + 1 < currentLesson.questions.length ? "Continuar" : "Finalizar lección";
+    }
+
+    function nextQuestion() {
+      if (state.hearts <= 0) {
+        alert("Te has quedado sin vidas ❤️. Recárgalas en Ajustes (⚙️) para seguir practicando.");
+        exitQuiz();
+        return;
+      }
+
+      currentQuestionIdx++;
+      if (currentQuestionIdx < currentLesson.questions.length) {
+        renderQuestion();
+      } else {
+        completeLesson();
+      }
+    }
+
+    function completeLesson() {
+      if (!state.completedLessons.includes(currentLesson.id)) {
+        state.completedLessons.push(currentLesson.id);
+        state.xp += 30;
+      }
+      saveState();
+      exitQuiz();
+    }
+
+    /* Settings & Backup */
+    function openSettings() {
+      document.getElementById("settings-modal").classList.add("open");
+    }
+
+    function closeSettings() {
+      document.getElementById("settings-modal").classList.remove("open");
+    }
+
+    function refillHearts() {
+      state.hearts = 5;
+      saveState();
+      closeSettings();
+    }
+
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `augmentlingo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerImport() {
+      document.getElementById("import-file").click();
+    }
+
+    function importProgress(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          state = { ...DEFAULT_STATE, ...imported };
+          saveState();
+          renderPath();
+          renderCheatSheet();
+          closeSettings();
+          alert("Progreso importado correctamente.");
+        } catch {
+          alert("El archivo JSON no tiene un formato válido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetProgress() {
+      if (confirm("¿Seguro que quieres borrar todo tu progreso y XP?")) {
+        state = { ...DEFAULT_STATE };
+        saveState();
+        renderPath();
+        renderCheatSheet();
+        closeSettings();
+      }
+    }
+
+    // Init
+    updateHeaderStats();
+    renderPath();
+    renderCheatSheet();
+  </script>
+</body>
+</html>

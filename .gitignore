@@ -1,0 +1,26 @@
+# Sistema operativo
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editores y entornos de desarrollo
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependencias y builds (si añades herramientas o tests más adelante)
+node_modules/
+dist/
+build/
+coverage/
+
+# Archivos locales o de respaldo
+*.log
+*.bak
+*.tmp
+local-backup*.json
