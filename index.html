@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AugmentLingo — Aprende Augmented Coding</title>
+  <title>AugmentLingo — Domina Augmented Coding</title>
   <style>
     :root {
       --bg: #131f24;
@@ -21,6 +21,7 @@
       --yellow: #ffc800;
       --yellow-dark: #d4a600;
       --purple: #ce82ff;
+      --orange: #ff9600;
       --radius: 16px;
       --font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     }
@@ -42,58 +43,63 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(19, 31, 36, 0.95);
+      background: rgba(19, 31, 36, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--border);
-      padding: 14px 20px;
+      padding: 12px 16px;
     }
 
     .header-inner {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       color: var(--green);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .brand span.badge {
-      background: rgba(88, 204, 2, 0.15);
+      background: rgba(88, 204, 2, 0.16);
       border: 1px solid var(--green);
       color: var(--green);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       padding: 2px 8px;
       border-radius: 99px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      white-space: nowrap;
     }
 
     .stats-bar {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 8px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
+      flex-wrap: wrap;
     }
 
     .stat-pill {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--surface);
       border: 2px solid var(--border);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 12px;
+      white-space: nowrap;
     }
 
     .stat-streak { color: var(--yellow); }
@@ -105,9 +111,9 @@
       border: 2px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.95rem;
       transition: transform 0.1s, background 0.15s;
     }
 
@@ -117,28 +123,71 @@
     /* Main Layout */
     main {
       flex: 1;
-      max-width: 820px;
+      max-width: 860px;
       width: 100%;
       margin: 0 auto;
-      padding: 28px 20px 80px;
+      padding: 22px 16px 80px;
+    }
+
+    /* Overall Progress Banner */
+    .overall-bar-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .overall-info {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .overall-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .overall-track {
+      flex: 1;
+      min-width: 160px;
+      height: 12px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .overall-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      width: 0%;
+      transition: width 0.35s ease;
     }
 
     /* Tabs */
     .nav-tabs {
       display: flex;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 12px;
+      padding: 12px 10px;
       border-radius: 14px;
       border: 2px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -154,43 +203,53 @@
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 24px;
+      padding: 18px;
+      margin-bottom: 22px;
     }
 
     .unit-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 12px;
       margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 2px solid var(--border);
     }
 
+    .unit-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
     .unit-title {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--text);
+      line-height: 1.3;
     }
 
     .unit-sub {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .unit-progress {
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       color: var(--green);
-      background: rgba(88, 204, 2, 0.12);
+      background: rgba(88, 204, 2, 0.14);
+      border: 1px solid rgba(88, 204, 2, 0.35);
       padding: 4px 10px;
       border-radius: 99px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .lessons-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 14px;
     }
 
@@ -236,13 +295,14 @@
     }
 
     .lesson-status {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       padding: 3px 8px;
       border-radius: 8px;
       background: var(--surface);
       color: var(--text-muted);
+      letter-spacing: 0.3px;
     }
 
     .lesson-node.completed .lesson-status {
@@ -256,8 +316,9 @@
     }
 
     .lesson-name {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.98rem;
+      margin-bottom: 3px;
     }
 
     .lesson-desc {
@@ -270,21 +331,21 @@
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 20px;
     }
 
     .quiz-top-bar {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
     .close-quiz {
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       cursor: pointer;
       padding: 4px 8px;
     }
@@ -308,25 +369,25 @@
     .concept-box {
       background: rgba(28, 176, 246, 0.1);
       border-left: 4px solid var(--blue);
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 0 12px 12px 0;
-      margin-bottom: 20px;
-      font-size: 0.92rem;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
       color: #d7eefb;
     }
 
     .concept-box strong {
       color: var(--blue);
       display: block;
-      margin-bottom: 4px;
-      font-size: 0.82rem;
+      margin-bottom: 3px;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
     .question-type-badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--purple);
@@ -336,10 +397,16 @@
       margin-bottom: 10px;
     }
 
+    .question-type-badge.audit {
+      color: var(--orange);
+      background: rgba(255, 150, 0, 0.16);
+    }
+
     .question-text {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      line-height: 1.38;
     }
 
     .code-snippet {
@@ -348,17 +415,18 @@
       border-radius: 12px;
       padding: 14px;
       font-family: 'Fira Code', Consolas, monospace;
-      font-size: 0.86rem;
-      color: #a9dc76;
+      font-size: 0.84rem;
+      color: #d8dee9;
       margin-bottom: 18px;
       white-space: pre-wrap;
       overflow-x: auto;
+      line-height: 1.45;
     }
 
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .option-card {
@@ -366,13 +434,13 @@
       border: 2px solid var(--border);
       border-bottom-width: 4px;
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       cursor: pointer;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       transition: all 0.12s;
     }
 
@@ -408,6 +476,7 @@
       font-size: 0.8rem;
       font-weight: 800;
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     /* Ordering Exercise */
@@ -415,7 +484,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      min-height: 52px;
+      min-height: 54px;
       padding: 12px;
       border-radius: 12px;
       border: 2px dashed var(--border);
@@ -434,7 +503,7 @@
       border-bottom-width: 4px;
       padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       user-select: none;
@@ -444,8 +513,8 @@
 
     /* Feedback Banner */
     .feedback-box {
-      margin-top: 20px;
-      padding: 16px;
+      margin-top: 18px;
+      padding: 15px;
       border-radius: 14px;
       display: none;
     }
@@ -464,8 +533,8 @@
 
     .feedback-title {
       font-weight: 800;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
+      font-size: 1.02rem;
+      margin-bottom: 5px;
     }
 
     .feedback-box.correct .feedback-title { color: var(--green); }
@@ -473,7 +542,7 @@
 
     .primary-btn {
       width: 100%;
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 14px;
       border-radius: 14px;
       border: none;
@@ -481,7 +550,7 @@
       background: var(--green);
       color: #0c1a00;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       cursor: pointer;
@@ -507,18 +576,45 @@
     }
 
     /* Cheat Sheet */
+    .cheat-filter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .cheat-card {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .cheat-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
     .cheat-card h3 {
       color: var(--blue);
-      font-size: 1rem;
-      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .cheat-unit-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
     }
 
     .cheat-card p {
@@ -536,7 +632,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -555,7 +651,7 @@
       padding: 24px;
     }
 
-    .modal-card h2 { margin-bottom: 12px; }
+    .modal-card h2 { margin-bottom: 10px; }
     .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 
     .secondary-btn {
@@ -571,6 +667,27 @@
     .secondary-btn:hover { border-color: var(--blue); }
 
     .hidden { display: none !important; }
+
+    /* Mobile adjustments */
+    @media (max-width: 540px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .brand {
+        justify-content: space-between;
+      }
+      .stats-bar {
+        justify-content: space-between;
+      }
+      .unit-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .quiz-container {
+        padding: 16px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -592,9 +709,19 @@
   <main>
     <!-- Home View -->
     <div id="view-home">
+      <div class="overall-bar-card">
+        <div>
+          <div class="overall-info">Progreso del Curso: <span id="overall-count">0/14</span> lecciones</div>
+          <div class="overall-sub" id="overall-rank">Nivel: Aprendiz de Augmented Coding</div>
+        </div>
+        <div class="overall-track">
+          <div class="overall-fill" id="overall-fill"></div>
+        </div>
+      </div>
+
       <div class="nav-tabs">
         <button class="tab-btn active" id="tab-path" onclick="switchTab('path')">🗺️ Ruta de Aprendizaje</button>
-        <button class="tab-btn" id="tab-cheat" onclick="switchTab('cheat')">📘 Cheat Sheet</button>
+        <button class="tab-btn" id="tab-cheat" onclick="switchTab('cheat')">📘 Cheat Sheet (<span id="cheat-count">0</span>)</button>
       </div>
 
       <div id="panel-path"></div>
@@ -628,7 +755,7 @@
     <div class="modal-card">
       <h2>⚙️ Ajustes y Progreso</h2>
       <p style="color: var(--text-muted); font-size: 0.9rem;">
-        Tu avance se guarda automáticamente en este navegador. Exporta tu progreso en JSON si quieres sincronizarlo con otro dispositivo.
+        Tu progreso anterior se conserva automáticamente. Puedes exportarlo en JSON para sincronizarlo entre móvil y ordenador.
       </p>
       <div class="modal-actions">
         <button class="secondary-btn" onclick="refillHearts()">❤️ Recargar 5 vidas gratis</button>
@@ -645,8 +772,8 @@
     const CURRICULUM = [
       {
         unit: 1,
-        title: "Unidad 1: Mentalidad y Contexto",
-        subtitle: "Cómo pensar y preparar el terreno antes de pedir código a la IA",
+        title: "Unidad 1: Mentalidad y Fundamentos",
+        subtitle: "Cómo pensar, decidir y mantener el control al programar con IA",
         lessons: [
           {
             id: "u1_l1",
@@ -654,7 +781,7 @@
             name: "El Rol del Piloto",
             desc: "Tú diriges la arquitectura; la IA acelera la ejecución.",
             cheatTitle: "Human-in-the-Loop & Dirección Activa",
-            cheatSummary: "Nunca delegues la responsabilidad arquitectónica. Define restricciones, invariantes y criterios de aceptación antes de generar código.",
+            cheatSummary: "Nunca delegues la responsabilidad arquitectónica. Define restricciones, invariantes y criterios de aceptación antes de pedir código.",
             questions: [
               {
                 type: "mcq",
@@ -683,6 +810,53 @@
               }
             ]
           },
+          {
+            id: "u1_l2",
+            icon: "⚖️",
+            name: "Amplificación vs. Sustitución",
+            desc: "Usa la IA para explorar opciones y multiplicar tu criterio, no para apagarlo.",
+            cheatTitle: "Cognitive Amplification (Amplificación Cognitiva)",
+            cheatSummary: "Pide trade-offs, alternativas y contraargumentos antes de elegir una solución. La velocidad sin dirección solo produce errores más rápido.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Exploring Trade-offs",
+                prompt: "Necesitas elegir cómo gestionar estado asíncrono en una aplicación mediana. ¿Qué uso de la IA aporta más valor?",
+                options: [
+                  "Pedirle que instale la librería más popular sin explicarte por qué",
+                  "Pedirle 2 o 3 enfoques con sus ventajas, inconvenientes y complejidad de mantenimiento para tu caso",
+                  "Copiar la primera respuesta que tenga más líneas de código",
+                  "Evitar preguntar sobre arquitectura y pasar directo a CSS"
+                ],
+                answer: 1,
+                explanation: "Usar la IA como sparring técnico te permite tomar decisiones informadas en lugar de aceptar defaults arbitrarios."
+              },
+              {
+                type: "audit",
+                concept: "Antipatrón: Delegación Ciega",
+                prompt: "Audita este prompt de un desarrollador:
+
+'Crea el sistema de autenticación completo con roles, tokens y recuperación de contraseña. Hazlo como creas mejor.'
+
+¿Cuál es el fallo principal?",
+                options: [
+                  "Es demasiado corto para que el modelo entienda el idioma",
+                  "Delega decisiones críticas de seguridad, almacenamiento de sesiones y arquitectura sin restricciones",
+                  "No especifica el color de los botones de login",
+                  "Pide demasiadas funcionalidades relacionadas"
+                ],
+                answer: 1,
+                explanation: "En seguridad y arquitectura crítica, dejar que la IA decida 'como crea mejor' suele introducir vulnerabilidades y acoplamiento innecesario."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 2,
+        title: "Unidad 2: Contexto e Higiene de Sesión",
+        subtitle: "Gestiona la ventana de contexto para maximizar la precisión del modelo",
+        lessons: [
           {
             id: "u1_l2",
             icon: "🎯",
@@ -718,13 +892,53 @@
                 explanation: "Los intentos fallidos previos actúan como ruido en el contexto y sesgan las siguientes respuestas."
               }
             ]
+          },
+          {
+            id: "u2_c2",
+            icon: "🗺️",
+            name: "Mapas y Anclajes del Repo",
+            desc: "Orienta al modelo en proyectos reales sin saturarlo.",
+            cheatTitle: "Repository Map & Anchor Files",
+            cheatSummary: "Comparte el árbol de carpetas relevante, modelos de dominio y un archivo ejemplar ('golden file') para que la IA imite tus convenciones exactas.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Reference Implementation (Golden File)",
+                prompt: "Quieres que la IA cree un nuevo endpoint siguiendo exactamente el estilo de errores, validación y logs de tu proyecto. ¿Qué es lo más efectivo?",
+                options: [
+                  "Describir con adjetivos que quieres 'código limpio y profesional'",
+                  "Adjuntar un endpoint existente bien hecho como referencia y pedir que siga ese mismo patrón",
+                  "Pegar la documentación oficial del lenguaje",
+                  "Pedirle que invente una estructura nueva más moderna"
+                ],
+                answer: 1,
+                explanation: "Un ejemplo real de tu propio código ('golden file') comunica convenciones implícitas mucho mejor que largas explicaciones abstractas."
+              },
+              {
+                type: "audit",
+                concept: "Antipatrón: Context Rot (Degradación del Contexto)",
+                prompt: "Audita esta situación:
+
+Llevas 45 mensajes en el mismo hilo: empezaste diseñando la BD, luego cambiaste de ORM, después depuraste CSS y ahora pides optimizar una consulta SQL. La IA empieza a mezclar nombres de tablas antiguas.
+
+¿Qué patrón debes aplicar?",
+                options: [
+                  "Repetir en mayúsculas los nombres de las tablas al final del prompt",
+                  "Abrir una sesión limpia (Fresh Context) solo con el esquema actual y la consulta a optimizar",
+                  "Pedirle que lea todo el historial desde el mensaje 1",
+                  "Cambiar el tema visual del editor"
+                ],
+                answer: 1,
+                explanation: "Cuando el historial contiene decisiones descartadas, el modelo sufre interferencia. Un reinicio limpio elimina esa contaminación."
+              }
+            ]
           }
         ]
       },
       {
-        unit: 2,
-        title: "Unidad 2: Especificación y Pasos Pequeños",
-        subtitle: "Divide problemas complejos y usa ejemplos concretos",
+        unit: 3,
+        title: "Unidad 3: Especificación y Pasos Pequeños",
+        subtitle: "Divide problemas complejos y usa contratos claros",
         lessons: [
           {
             id: "u2_l1",
@@ -762,11 +976,63 @@
             ]
           },
           {
+            id: "u3_c2",
+            icon: "📐",
+            name: "Contratos y Few-Shot",
+            desc: "Define firmas, tipos y ejemplos de entrada/salida antes del cuerpo.",
+            cheatTitle: "Contract-First & Few-Shot Examples",
+            cheatSummary: "Especifica tipos de entrada/salida, errores esperados y 2-3 pares input/output concretos. Los ejemplos eliminan la ambigüedad mejor que la prosa.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Contract-First Prompting",
+                prompt: "¿Qué mejora drásticamente la calidad de una función compleja generada por IA?",
+                options: [
+                  "Escribir primero la firma de la función, los tipos de entrada/salida y qué excepciones o errores debe devolver",
+                  "Dejar que la IA elija los tipos de retorno dinámicamente",
+                  "Pedir que no use tipado estricto para ahorrar tokens",
+                  "Escribir el cuerpo antes de saber qué parámetros recibe"
+                ],
+                answer: 0,
+                explanation: "El contrato delimita los bordes de la pieza: si los tipos y errores están claros, la implementación tiene mucho menos margen para desviarse."
+              },
+              {
+                type: "audit",
+                concept: "Auditoría de Especificación",
+                prompt: "Audita este prompt:
+
+'Haz una función normalizePhone(phone) que limpie teléfonos españoles para guardarlos en BD.'
+
+¿Qué falta para evitar bugs sutiles?",
+                code: "// ¿Qué pasa con:
+// '+34 600-123-456'
+// '0034600123456'
+// '600 12 34 56'
+// '12345' (inválido) o null?",
+                options: [
+                  "Falta pedirle que use expresiones regulares avanzadas",
+                  "Faltan ejemplos concretos de entrada/salida (few-shot) y cómo tratar prefijos (+34/0034) y números inválidos",
+                  "Falta indicar en qué carpeta va el archivo",
+                  "No falta nada, el requisito es completamente unívoco"
+                ],
+                answer: 1,
+                explanation: "Sin ejemplos concretos de formatos aceptados y manejo de errores, la IA asumirá reglas arbitrarias que pueden romper tus datos."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 4,
+        title: "Unidad 4: Tests como Ancla",
+        subtitle: "Usa pruebas automatizadas e invariantes como red de seguridad",
+        lessons: [
+          {
             id: "u2_l2",
             icon: "🧪",
             name: "Tests como Ancla",
-            desc: "Usa pruebas automatizadas como red de seguridad.",
-            cheatTitle: "Test-Anchored Generation",
+            desc: "Convierte requisitos en verificaciones ejecutables.",
+            cheatTitle: "Test-Anchored Generation (AI-TDD)",
             cheatSummary: "Define primero los casos borde y tests esperados; la IA genera código mucho más sólido cuando tiene un criterio objetivo de éxito.",
             questions: [
               {
@@ -796,13 +1062,53 @@
                 explanation: "Los ejemplos con casos borde eliminan ambigüedades sobre cómo debe comportarse la función ante datos sucios."
               }
             ]
+          },
+          {
+            id: "u4_c2",
+            icon: "🔒",
+            name: "Invariantes y Tests de Caracterización",
+            desc: "Protege lo que nunca debe romperse antes de tocar el código.",
+            cheatTitle: "Characterization Tests & Invariants",
+            cheatSummary: "Antes de modificar código existente sin tests, pide tests que capturen su comportamiento actual y define invariantes que jamás puedan violarse.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Characterization Tests",
+                prompt: "Vas a pedirle a la IA que optimice una función crítica heredada que no tiene pruebas. ¿Cuál es el primer paso seguro?",
+                options: [
+                  "Pedirle que la reescriba desde cero directamente",
+                  "Generar primero tests de caracterización que verifiquen sus salidas actuales ante múltiples entradas y confirmar que pasan",
+                  "Eliminar los casos borde para simplificarla",
+                  "Confiar en que la optimización mantiene la lógica"
+                ],
+                answer: 1,
+                explanation: "Los tests de caracterización congelan el comportamiento actual como línea base antes de permitir cualquier cambio."
+              },
+              {
+                type: "audit",
+                concept: "Auditoría de Tests Generados por IA",
+                prompt: "La IA genera este test para tu función de descuentos. ¿Qué problema grave tiene?",
+                code: "test('calcula descuento', () => {
+  const res = applyDiscount(100, 20);
+  expect(res).toBeDefined();
+});",
+                options: [
+                  "Usa demasiadas variables",
+                  "Es una aserción débil (tautológica/superficial): solo comprueba que no sea undefined, no que valga 80 ni prueba límites",
+                  "El nombre del test está en español",
+                  "No tiene ningún problema"
+                ],
+                answer: 1,
+                explanation: "La IA a veces escribe tests que 'pasan siempre' con aserciones genéricas (`toBeDefined`). Siempre hay que auditar que el test realmente pueda fallar si la lógica está mal."
+              }
+            ]
           }
         ]
       },
       {
-        unit: 3,
-        title: "Unidad 3: Verificación y Control de Calidad",
-        subtitle: "Evita la complacencia y audita lo que la IA produce",
+        unit: 5,
+        title: "Unidad 5: Auditoría, Depuración y Legado",
+        subtitle: "Detecta errores sutiles, aísla fallos y refactoriza sin romper nada",
         lessons: [
           {
             id: "u3_l1",
@@ -841,6 +1147,90 @@
             ]
           },
           {
+            id: "u5_c2",
+            icon: "🩺",
+            name: "Depuración Quirúrgica",
+            desc: "Evita la espiral de parches aleatorios cuando algo falla.",
+            cheatTitle: "Hypothesis-Driven Debugging (Stop Guessing)",
+            cheatSummary: "Cuando un fix falla dos veces, detente. Pide hipótesis de causa raíz y logs diagnósticos en lugar de acumular parches a ciegas.",
+            questions: [
+              {
+                type: "order",
+                concept: "Patrón: Bucle Científico de Depuración",
+                prompt: "Ordena los pasos para resolver un bug complejo con ayuda de la IA sin caer en 'whack-a-mole':",
+                items: [
+                  "1. Reproducir el fallo con un caso mínimo",
+                  "2. Formular hipótesis de causa raíz con evidencia",
+                  "3. Instrumentar / verificar la hipótesis antes de parchear",
+                  "4. Aplicar el fix mínimo y añadir test de regresión"
+                ],
+                explanation: "Diagnosticar antes de parchear evita que la IA apile soluciones contradictorias sobre un síntoma mal entendido."
+              },
+              {
+                type: "audit",
+                concept: "Antipatrón: Escopetazo de Parches (Patch Spiral)",
+                prompt: "Audita este diff generado por IA tras fallar una petición fetch:
+
+- añade `try/catch` vacío que silencia el error
+- añade `setTimeout(..., 500)` 'por si no cargó'
+- duplica el estado en dos variables
+
+¿Qué debes hacer?",
+                options: [
+                  "Aceptarlo porque ya no sale el error en consola",
+                  "Rechazar el diff: está ocultando síntomas e introduciendo race conditions en lugar de resolver la causa raíz",
+                  "Aumentar el `setTimeout` a 3000 ms",
+                  "Pedirle que añada otro `try/catch` encima"
+                ],
+                answer: 1,
+                explanation: "Los `setTimeout` arbitrarios y `catch` vacíos son señales clásicas de que el modelo está adivinando en vez de entender el ciclo de vida."
+              }
+            ]
+          },
+          {
+            id: "u5_c3",
+            icon: "🏗️",
+            name: "Refactorización Controlada",
+            desc: "Limpia código y evita la sobreingeniería generada por IA.",
+            cheatTitle: "Anti-Overengineering & Minimal Diffs",
+            cheatSummary: "Exige cambios mínimos y acotados. Si la IA introduce abstracciones innecesarias, fábricas o dependencias extra, simplifica de inmediato.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Minimal Diffs (Cambios Acotados)",
+                prompt: "Pides corregir un cálculo de IVA en una función y la IA te devuelve 180 líneas refactorizando todo el archivo, renombrando variables y cambiando el formato. ¿Cómo procedes?",
+                options: [
+                  "Lo aceptas porque parece más moderno",
+                  "Descartas el ruido y pides únicamente el cambio mínimo necesario para el cálculo de IVA, manteniendo intacto el resto",
+                  "Borras tus tests antiguos para que no fallen",
+                  "Le pides que refactorice también los demás archivos"
+                ],
+                answer: 1,
+                explanation: "Los diffs grandes mezclan cambios funcionales con cambios cosméticos y disparan el riesgo de introducir regresiones ocultas."
+              },
+              {
+                type: "audit",
+                concept: "Antipatrón: Sobreingeniería Prematura",
+                prompt: "Para leer un archivo JSON de configuración con 3 claves, la IA propone crear `ConfigLoaderFactory`, `AbstractConfigStrategy` y 4 interfaces. ¿Cuál es el diagnóstico?",
+                options: [
+                  "Excelente arquitectura empresarial escalable",
+                  "Sobreingeniería innecesaria: viola YAGNI y añade complejidad cognitiva sin beneficio real",
+                  "Falta añadir un patrón Singleton y Observer",
+                  "Es obligatorio en TypeScript"
+                ],
+                answer: 1,
+                explanation: "Los LLMs tienden a sobreaplicar patrones de diseño clásicos. Tu criterio como humano es mantener la solución tan simple como sea posible."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 6,
+        title: "Unidad 6: Reglas Persistentes, Agentes y Equipo",
+        subtitle: "Escala Augmented Coding con guardrails, herramientas y trazabilidad",
+        lessons: [
+          {
             id: "u3_l2",
             icon: "🛡️",
             name: "Reglas del Proyecto",
@@ -860,6 +1250,90 @@
                 ],
                 answer: 1,
                 explanation: "Las reglas persistentes estandarizan el comportamiento de la IA y reducen la fricción en cada nueva tarea."
+              },
+              {
+                type: "mcq",
+                concept: "Patrón: Reglas Vivas y Concisas",
+                prompt: "¿Qué hace que un archivo `AGENTS.md` o de reglas sea realmente efectivo?",
+                options: [
+                  "Escribir un manual genérico de 2.000 líneas sobre buenas prácticas universales",
+                  "Incluir comandos reales de test/lint, decisiones arquitectónicas específicas del repo y errores recurrentes que debe evitar",
+                  "Copiar el README comercial del producto",
+                  "Actualizarlo una vez al año"
+                ],
+                answer: 1,
+                explanation: "Las reglas útiles son concretas, accionables y evolucionan cada vez que detectas un error recurrente de la IA en tu proyecto."
+              }
+            ]
+          },
+          {
+            id: "u6_c2",
+            icon: "🤖",
+            name: "Límites de Autonomía (Agentes)",
+            desc: "Cuándo dejar ejecutar herramientas y cuándo exigir aprobación.",
+            cheatTitle: "Scoped Autonomy & Checkpoints",
+            cheatSummary: "Concede autonomía a agentes solo dentro de sandboxes con verificación rápida (tests/linter) y exige confirmación humana antes de acciones destructivas o externas.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Patrón: Checkpoints de Control",
+                prompt: "Estás usando un agente con acceso a terminal y edición multi-archivo. ¿Qué operación requiere SIEMPRE confirmación humana explícita?",
+                options: [
+                  "Ejecutar los tests unitarios en local",
+                  "Borrar datos, hacer push forzado, migrar producción o modificar secretos/permisos",
+                  "Formatear un archivo nuevo con Prettier",
+                  "Leer el contenido de `package.json`"
+                ],
+                answer: 1,
+                explanation: "Las acciones irreversibles o con impacto externo deben estar protegidas por puntos de control humanos."
+              },
+              {
+                type: "order",
+                concept: "Patrón: Bucle Agéntico Verificable",
+                prompt: "Ordena cómo estructurar una tarea delegada a un agente de código:",
+                items: [
+                  "1. Acotar alcance (archivos permitidos y criterio de éxito)",
+                  "2. Ejecutar cambios en rama aislada",
+                  "3. Correr linter, tipos y tests automáticamente",
+                  "4. Revisión humana del diff antes de hacer commit/merge"
+                ],
+                explanation: "El aislamiento en rama + verificación automática + revisión humana del diff combina velocidad con seguridad."
+              }
+            ]
+          },
+          {
+            id: "u6_c3",
+            icon: "🤝",
+            name: "Trazabilidad y Equipo",
+            desc: "No envíes código que no puedas explicar en una Pull Request.",
+            cheatTitle: "Ownership & Explainability in PRs",
+            cheatSummary: "La autoría del commit es tuya, no del modelo. Documenta el porqué de las decisiones, limpia código muerto y asegúrate de poder defender cada línea.",
+            questions: [
+              {
+                type: "mcq",
+                concept: "Principio: Responsabilidad Profesional (Code Ownership)",
+                prompt: "En una revisión de Pull Request, un compañero pregunta por qué se añadió una dependencia o una lógica compleja. ¿Cuál es la postura correcta de Augmented Coding?",
+                options: [
+                  "Responder 'no sé, lo puso la IA y los tests pasan'",
+                  "Haberlo entendido, simplificado y validado antes de abrir la PR para poder justificar cada decisión",
+                  "Cerrar la PR y culpar al modelo",
+                  "Pedirle a la IA que discuta con tu compañero"
+                ],
+                answer: 1,
+                explanation: "La IA genera borradores; cuando haces commit y abres una PR, asumes la autoría intelectual y técnica completa."
+              },
+              {
+                type: "audit",
+                concept: "Auditoría Final de Pull Request",
+                prompt: "Antes de subir tu rama tras trabajar con IA, notas en el `git diff`: comentarios obvios tipo `// incrementa i en 1`, dos funciones helper sin usar y cambios de formato en archivos que no tocabas. ¿Qué haces?",
+                options: [
+                  "Subirlo así para ahorrar tiempo",
+                  "Hacer una pasada de limpieza en el diff para dejar solo cambios pertinentes, claros y sin ruido",
+                  "Añadir más comentarios generados por IA",
+                  "Hacer squash sin mirar los archivos"
+                ],
+                answer: 1,
+                explanation: "Curar el `git diff` final respeta el tiempo de tu equipo y mantiene el historial del repositorio limpio y legible."
               }
             ]
           }
@@ -887,7 +1361,15 @@
         const raw = localStorage.getItem("augmentlingo_state_v1");
         if (!raw) return { ...DEFAULT_STATE };
         const parsed = JSON.parse(raw);
-        return { ...DEFAULT_STATE, ...parsed };
+        const merged = { ...DEFAULT_STATE, ...parsed };
+        // Update daily streak gracefully
+        const today = new Date().toISOString().slice(0, 10);
+        if (merged.lastActiveDate !== today) {
+          const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+          merged.streak = (merged.lastActiveDate === yesterday) ? (merged.streak + 1) : 1;
+          merged.lastActiveDate = today;
+        }
+        return merged;
       } catch {
         return { ...DEFAULT_STATE };
       }
@@ -898,10 +1380,30 @@
       updateHeaderStats();
     }
 
+    function getAllLessonsFlat() {
+      return CURRICULUM.flatMap(u => u.lessons.map(l => ({ ...l, unitTitle: u.title, unitNum: u.unit })));
+    }
+
+    function getRankLabel(completedCount, totalCount) {
+      const ratio = totalCount ? completedCount / totalCount : 0;
+      if (ratio === 0) return "Nivel: Explorador de Prompts";
+      if (ratio < 0.3) return "Nivel: Copiloto Consciente";
+      if (ratio < 0.6) return "Nivel: Arquitecto de Contexto";
+      if (ratio < 1) return "Nivel: Auditor de Sistemas IA";
+      return "Nivel: Maestro de Augmented Coding 🏆";
+    }
+
     function updateHeaderStats() {
       document.getElementById("stat-streak").textContent = state.streak;
       document.getElementById("stat-xp").textContent = state.xp;
       document.getElementById("stat-hearts").textContent = state.hearts;
+
+      const all = getAllLessonsFlat();
+      const uniqueCompleted = all.filter(l => state.completedLessons.includes(l.id)).length;
+      document.getElementById("overall-count").textContent = `${uniqueCompleted}/${all.length}`;
+      document.getElementById("cheat-count").textContent = uniqueCompleted;
+      document.getElementById("overall-fill").style.width = `${(uniqueCompleted / all.length) * 100}%`;
+      document.getElementById("overall-rank").textContent = getRankLabel(uniqueCompleted, all.length);
     }
 
     function showView(viewName) {
@@ -910,6 +1412,7 @@
       if (viewName === "home") {
         renderPath();
         renderCheatSheet();
+        updateHeaderStats();
       }
     }
 
@@ -918,10 +1421,6 @@
       document.getElementById("tab-cheat").classList.toggle("active", tab === "cheat");
       document.getElementById("panel-path").classList.toggle("hidden", tab !== "path");
       document.getElementById("panel-cheat").classList.toggle("hidden", tab !== "cheat");
-    }
-
-    function getAllLessonsFlat() {
-      return CURRICULUM.flatMap(u => u.lessons);
     }
 
     function isLessonUnlocked(lessonId) {
@@ -942,7 +1441,7 @@
 
         card.innerHTML = `
           <div class="unit-header">
-            <div>
+            <div class="unit-title-wrap">
               <div class="unit-title">${unit.title}</div>
               <div class="unit-sub">${unit.subtitle}</div>
             </div>
@@ -996,9 +1495,16 @@
         return;
       }
 
-      container.innerHTML = unlockedLessons.map(l => `
+      container.innerHTML = `
+        <div class="cheat-filter">
+          <span style="font-size:0.86rem; color:var(--text-muted);">Tarjetas desbloqueadas: <strong>${unlockedLessons.length} de ${allLessons.length}</strong></span>
+        </div>
+      ` + unlockedLessons.map(l => `
         <div class="cheat-card">
-          <h3>${l.icon} ${l.cheatTitle}</h3>
+          <div class="cheat-card-top">
+            <h3>${l.icon} ${l.cheatTitle}</h3>
+            <span class="cheat-unit-tag">Unidad ${l.unitNum}</span>
+          </div>
           <p>${l.cheatSummary}</p>
         </div>
       `).join("");
@@ -1020,6 +1526,12 @@
       showView("home");
     }
 
+    function getBadgeInfo(type) {
+      if (type === "order") return { label: "Ordena los pasos", cls: "" };
+      if (type === "audit") return { label: "🕵️ Audita el fallo", cls: "audit" };
+      return { label: "Selección múltiple", cls: "" };
+    }
+
     function renderQuestion() {
       const q = currentLesson.questions[currentQuestionIdx];
       const total = currentLesson.questions.length;
@@ -1038,21 +1550,22 @@
       actionBtn.className = "primary-btn";
       actionBtn.disabled = true;
 
+      const badge = getBadgeInfo(q.type);
       const body = document.getElementById("quiz-body");
       let html = `
         <div class="concept-box">
           <strong>Concepto Clave</strong>
           ${q.concept}
         </div>
-        <div class="question-type-badge">${q.type === "order" ? "Ordena los pasos" : "Selección múltiple"}</div>
-        <div class="question-text">${q.prompt}</div>
+        <div class="question-type-badge ${badge.cls}">${badge.label}</div>
+        <div class="question-text">${q.prompt.replace(/\n/g, "<br>")}</div>
       `;
 
       if (q.code) {
-        html += `<pre class="code-snippet">${q.code}</pre>`;
+        html += `<pre class="code-snippet">${escapeHtml(q.code)}</pre>`;
       }
 
-      if (q.type === "mcq") {
+      if (q.type === "mcq" || q.type === "audit") {
         html += `<div class="options-list" id="options-list"></div>`;
       } else if (q.type === "order") {
         html += `
@@ -1065,13 +1578,13 @@
 
       body.innerHTML = html;
 
-      if (q.type === "mcq") {
+      if (q.type === "mcq" || q.type === "audit") {
         const list = document.getElementById("options-list");
         const letters = ["A", "B", "C", "D"];
         q.options.forEach((opt, idx) => {
           const card = document.createElement("div");
           card.className = "option-card";
-          card.innerHTML = `<span class="option-key">${letters[idx]}</span><span>${opt}</span>`;
+          card.innerHTML = `<span class="option-key">${letters[idx]}</span><span>${escapeHtml(opt)}</span>`;
           card.onclick = () => selectMcqOption(idx);
           list.appendChild(card);
         });
@@ -1079,6 +1592,13 @@
         const shuffled = [...q.items].sort(() => Math.random() - 0.5);
         renderOrderChips(shuffled);
       }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
     function selectMcqOption(idx) {
@@ -1139,7 +1659,7 @@
       const q = currentLesson.questions[currentQuestionIdx];
       let isCorrect = false;
 
-      if (q.type === "mcq") {
+      if (q.type === "mcq" || q.type === "audit") {
         isCorrect = selectedOption === q.answer;
         document.querySelectorAll(".option-card").forEach((el, idx) => {
           if (idx === q.answer) el.classList.add("correct");
@@ -1157,11 +1677,11 @@
       feedback.style.display = "block";
       if (isCorrect) {
         feedback.className = "feedback-box correct";
-        title.textContent = "✅ ¡Correcto!";
+        title.textContent = "✅ ¡Correcto! +15 XP";
         state.xp += 15;
       } else {
         feedback.className = "feedback-box wrong";
-        title.textContent = "❌ Revisa el principio";
+        title.textContent = "❌ Revisa el principio (-1 ❤️)";
         state.hearts = Math.max(0, state.hearts - 1);
         actionBtn.classList.add("danger");
       }
@@ -1257,7 +1777,7 @@
     }
 
     // Init
-    updateHeaderStats();
+    saveState();
     renderPath();
     renderCheatSheet();
   </script>

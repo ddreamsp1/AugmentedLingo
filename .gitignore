@@ -13,7 +13,7 @@ Desktop.ini
 *.swo
 *~
 
-# Dependencias y builds (si añades herramientas o tests más adelante)
+# Dependencias y builds
 node_modules/
 dist/
 build/
