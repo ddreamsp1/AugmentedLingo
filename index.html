@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AugmentLingo — Domina Augmented Coding</title>
+  <title>FiltroIA — Patrones y Antipatrones en Desarrollo con IA</title>
   <style>
     :root {
       --bg: #131f24;
@@ -62,23 +62,25 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1.18rem;
-      color: var(--green);
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .brand span.badge {
-      background: rgba(88, 204, 2, 0.16);
-      border: 1px solid var(--green);
-      color: var(--green);
+      background: rgba(28, 176, 246, 0.12);
+      border: 1px solid rgba(28, 176, 246, 0.45);
+      color: var(--blue);
       font-size: 0.68rem;
+      font-weight: 700;
       padding: 2px 8px;
-      border-radius: 99px;
+      border-radius: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.06em;
       white-space: nowrap;
     }
 
@@ -256,7 +258,7 @@
     .lesson-node {
       background: var(--bg);
       border: 2px solid var(--border);
-      border-bottom-width: 5px;
+      border-bottom-width: 3px;
       border-radius: 16px;
       padding: 16px;
       cursor: pointer;
@@ -432,7 +434,7 @@
     .option-card {
       background: var(--bg);
       border: 2px solid var(--border);
-      border-bottom-width: 4px;
+      border-bottom-width: 2px;
       border-radius: 14px;
       padding: 13px 15px;
       cursor: pointer;
@@ -500,7 +502,7 @@
     .chip {
       background: var(--surface);
       border: 2px solid var(--border);
-      border-bottom-width: 4px;
+      border-bottom-width: 2px;
       padding: 8px 12px;
       border-radius: 10px;
       font-size: 0.86rem;
@@ -546,7 +548,7 @@
       padding: 14px;
       border-radius: 14px;
       border: none;
-      border-bottom: 4px solid var(--green-dark);
+      border-bottom: 2px solid var(--green-dark);
       background: var(--green);
       color: #0c1a00;
       font-weight: 800;
@@ -694,8 +696,8 @@
   <header>
     <div class="header-inner">
       <div class="brand" onclick="showView('home')">
-        <span>🦉 AugmentLingo</span>
-        <span class="badge">AI Coding</span>
+        <span>FiltroIA</span>
+        <span class="badge">Catalog 92</span>
       </div>
       <div class="stats-bar">
         <div class="stat-pill stat-streak" title="Racha diaria">🔥 <span id="stat-streak">0</span></div>
@@ -761,6 +763,8 @@
         <button class="secondary-btn" onclick="refillHearts()">❤️ Recargar 5 vidas gratis</button>
         <button class="secondary-btn" onclick="exportProgress()">⬇️ Exportar progreso (JSON)</button>
         <button class="secondary-btn" onclick="triggerImport()">⬆️ Importar progreso (JSON)</button>
+        <button class="secondary-btn" style="color: var(--green); border-color: var(--green-dark);" onclick="restoreInitialProgress()">♻️ Restaurar progreso previo (345 XP)</button>
+        <button class="secondary-btn" style="color: var(--purple); border-color: var(--purple);" onclick="hackJumpToUnit4()">⚡ Hack: Saltar a Unidad 4</button>
         <input type="file" id="import-file" accept=".json" class="hidden" onchange="importProgress(event)" />
         <button class="secondary-btn" style="color: var(--red); border-color: var(--red-dark);" onclick="resetProgress()">🗑️ Reiniciar todo el progreso</button>
         <button class="primary-btn" onclick="closeSettings()">Cerrar</button>
@@ -2153,7 +2157,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem("augmentlingo_state_v1");
+        const raw = localStorage.getItem("filtroia_state_v1") || localStorage.getItem("aegiscode_state_v1") || localStorage.getItem("augmentlingo_state_v1");
         if (!raw) return { ...DEFAULT_STATE };
         const parsed = JSON.parse(raw);
         const merged = { ...DEFAULT_STATE, ...parsed };
@@ -2170,6 +2174,8 @@
     }
 
     function saveState() {
+      localStorage.setItem("filtroia_state_v1", JSON.stringify(state));
+      localStorage.setItem("aegiscode_state_v1", JSON.stringify(state));
       localStorage.setItem("augmentlingo_state_v1", JSON.stringify(state));
       updateHeaderStats();
     }
@@ -2184,7 +2190,7 @@
       if (ratio < 0.3) return "Nivel: Copiloto Consciente";
       if (ratio < 0.6) return "Nivel: Arquitecto de Contexto";
       if (ratio < 1) return "Nivel: Auditor de Sistemas IA";
-      return "Nivel: Maestro de Augmented Coding 🏆";
+      return "Nivel: Referente en Ingeniería Asistida por IA";
     }
 
     function updateHeaderStats() {
@@ -2322,7 +2328,7 @@
 
     function getBadgeInfo(type) {
       if (type === "order") return { label: "Ordena los pasos", cls: "" };
-      if (type === "audit") return { label: "🕵️ Audita el fallo", cls: "audit" };
+      if (type === "audit") return { label: "Auditoría de Antipatrón", cls: "audit" };
       return { label: "Selección múltiple", cls: "" };
     }
 
@@ -2471,11 +2477,11 @@
       feedback.style.display = "block";
       if (isCorrect) {
         feedback.className = "feedback-box correct";
-        title.textContent = "✅ ¡Correcto! +15 XP";
+        title.textContent = "Respuesta correcta · +15 XP";
         state.xp += 15;
       } else {
         feedback.className = "feedback-box wrong";
-        title.textContent = "❌ Revisa el principio (-1 ❤️)";
+        title.textContent = "Respuesta incorrecta · Revise el criterio (-1 vida)";
         state.hearts = Math.max(0, state.hearts - 1);
         actionBtn.classList.add("danger");
       }
@@ -2531,7 +2537,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `augmentlingo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `filtroia-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -2561,8 +2567,47 @@
     }
 
 
+    function restoreInitialProgress() {
+      if (confirm("¿Restaurar el progreso de 345 XP y las 6 lecciones iniciales?")) {
+        state = {
+          xp: 345,
+          hearts: 5,
+          streak: 1,
+          lastActiveDate: new Date().toISOString().slice(0, 10),
+          completedLessons: ["u1_l1", "u1_l2", "u2_l1", "u2_l2", "u3_l1", "u3_l2"]
+        };
+        saveState();
+        renderPath();
+        renderCheatSheet();
+        closeSettings();
+      }
+    }
 
 
+    function hackJumpToUnit4() {
+      if (confirm("¿Activar hack para saltar directamente a la Unidad 4 (desbloquea Unidades 1-3 y desbloquea la Unidad 4)?")) {
+        const unit1to3Ids = CURRICULUM
+          .filter(u => u.unit <= 3)
+          .flatMap(u => u.lessons.map(l => l.id));
+        const mergedCompleted = Array.from(new Set([...state.completedLessons, ...unit1to3Ids]));
+        state = {
+          ...state,
+          xp: Math.max(state.xp, 360),
+          hearts: 5,
+          lastActiveDate: new Date().toISOString().slice(0, 10),
+          completedLessons: mergedCompleted
+        };
+        saveState();
+        renderPath();
+        renderCheatSheet();
+        closeSettings();
+        // Scroll smoothly to Unit 4 if present
+        const unitCards = document.querySelectorAll(".unit-card");
+        if (unitCards[3]) {
+          unitCards[3].scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
 
     function resetProgress() {
       if (confirm("¿Seguro que quieres borrar todo tu progreso y XP?")) {
