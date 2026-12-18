@@ -1,0 +1,30 @@
+Contenido de los cursos de FiltroIA
+====================================
+
+El contenido didáctico de esta aplicación (lecciones, preguntas, explicaciones
+y textos del cheat sheet) está bajo licencia Creative Commons
+Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0).
+
+Texto legal completo: https://creativecommons.org/licenses/by-sa/4.0/legalcode.es
+
+El código de la aplicación está bajo licencia MIT (ver LICENSE).
+
+Obras de terceros en las que se basa el contenido
+-------------------------------------------------
+
+Curso 1 · Augmented Coding Patterns
+  Adaptado y traducido de "Augmented Coding Patterns", de Lada Kesseler,
+  Ivett Ördög y colaboradores, con licencia CC BY 4.0.
+  https://github.com/lexler/augmented-coding-patterns
+  https://creativecommons.org/licenses/by/4.0/
+  Se han hecho cambios: traducción al español, resúmenes y preguntas de práctica.
+
+Curso 2 · Seguridad GenAI y Agentes (OWASP)
+  Basado en materiales del OWASP GenAI Security Project, con licencia
+  CC BY-SA 4.0.
+  https://genai.owasp.org
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Se han hecho cambios: resumen, adaptación al español y preguntas de práctica.
+
+Este proyecto no está afiliado ni respaldado por los autores de estas obras
+ni por la OWASP Foundation.
